@@ -158,6 +158,33 @@ export const featureKeys = [
 export const stepKeys = ["01", "02", "03"] as const;
 
 // ------------------------------------------------------------
+// Setup videos — the two reels from the owner's channels (17 Nov 2026),
+// one per way of connecting WhatsApp. Phone numbers and IDs in them are
+// blurred. Served from /public with the moov atom at the front
+// (ffmpeg -movflags +faststart), so playback starts before the whole
+// file has arrived. `duration` is ISO 8601 for the VideoObject schema.
+export const setupVideoKeys = ["newNumber", "businessApp"] as const;
+
+export const setupVideos: Record<
+  (typeof setupVideoKeys)[number],
+  { src: string; poster: string; duration: string }
+> = {
+  newNumber: {
+    src: "/videos/connect-new-number.mp4",
+    poster: "/videos/connect-new-number.jpg",
+    duration: "PT1M20S",
+  },
+  businessApp: {
+    src: "/videos/connect-whatsapp-business-app.mp4",
+    poster: "/videos/connect-whatsapp-business-app.jpg",
+    duration: "PT1M22S",
+  },
+};
+
+/** When the videos went on the site, for the VideoObject schema. */
+export const setupVideosPublished = "2026-11-20T12:00:00+05:00";
+
+// ------------------------------------------------------------
 // Pricing — from the product's own `plans` table.
 //
 // Every ceiling here is enforced by the database, not merely displayed.

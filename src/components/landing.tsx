@@ -6,6 +6,7 @@ import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { KeepApp } from "@/components/keep-app";
 import { Pricing } from "@/components/pricing";
+import { SetupVideos } from "@/components/setup-videos";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { StructuredData } from "@/components/structured-data";
@@ -45,6 +46,8 @@ export function Landing({ locale }: { locale: Locale }) {
         <KeepApp locale={locale} />
         <Features locale={locale} />
         <HowItWorks locale={locale} />
+        {/* The connect step, shown rather than told. */}
+        <SetupVideos locale={locale} />
         <Pricing locale={locale} />
         {/* Verification sits after pricing on purpose. It is the second
             question people ask, but only once they are already weighing

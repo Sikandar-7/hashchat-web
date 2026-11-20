@@ -100,6 +100,8 @@ type FeatureKey =
   | "mobile";
 
 type StepKey = "01" | "02" | "03";
+/** Same ids as `setupVideoKeys` in content.ts. */
+type SetupVideoKey = "newNumber" | "businessApp";
 type PlanKey = "basic" | "pro" | "business";
 /** Same ids as `keepAppPointKeys` in content.ts. */
 type KeepAppPointKey = "app" | "history" | "free";
@@ -206,6 +208,12 @@ interface Copy {
     title: string;
     lead: string;
     items: Record<StepKey, { title: string; body: string }>;
+  };
+  videos: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    items: Record<SetupVideoKey, { title: string; body: string }>;
   };
   pricing: {
     eyebrow: string;
@@ -451,6 +459,21 @@ const roman: Copy = {
       "03": {
         title: "Team ko bulayein",
         body: "Members ko invite karein, unke roles tay karein, aur kaam shuru.",
+      },
+    },
+  },
+  videos: {
+    eyebrow: "Video guide",
+    title: "Dekhiye, WhatsApp kaise jurta hai",
+    lead: "Do chhoti videos, har ek dedh minute se kam. Apne number wali chunein aur saath saath karte jayein.",
+    items: {
+      newNumber: {
+        title: "Naya number jorein",
+        body: "Aisa number jo abhi WhatsApp par nahi hai. Facebook se login, number, code — aur hashChat tayyar.",
+      },
+      businessApp: {
+        title: "WhatsApp Business app wala number",
+        body: "Number wohi rehta hai aur app phone par chalti rehti hai. Kuch chhore baghair hashChat se jorein.",
       },
     },
   },
@@ -783,6 +806,21 @@ const en: Copy = {
       },
     },
   },
+  videos: {
+    eyebrow: "Video guide",
+    title: "Watch WhatsApp get connected",
+    lead: "Two short videos, each under a minute and a half. Pick the one for your number and follow along.",
+    items: {
+      newNumber: {
+        title: "Connect a new number",
+        body: "A number that isn't on WhatsApp yet. Log in with Facebook, add the number, enter the code — and hashChat is ready.",
+      },
+      businessApp: {
+        title: "Keep your WhatsApp Business app",
+        body: "Same number, and the app keeps working on your phone. Connect it to hashChat without giving anything up.",
+      },
+    },
+  },
   pricing: {
     eyebrow: "Pricing",
     title: "Plain pricing, nothing hidden",
@@ -1109,6 +1147,21 @@ const ur: Copy = {
       "03": {
         title: "ٹیم کو بلائیں",
         body: "ممبرز کو دعوت دیں، اُن کے کردار طے کریں، اور کام شروع۔",
+      },
+    },
+  },
+  videos: {
+    eyebrow: "ویڈیو گائیڈ",
+    title: "دیکھیے، واٹس ایپ کیسے جڑتا ہے",
+    lead: "دو مختصر ویڈیوز، ہر ایک ڈیڑھ منٹ سے کم۔ اپنے نمبر والی چنیں اور ساتھ ساتھ کرتے جائیں۔",
+    items: {
+      newNumber: {
+        title: "نیا نمبر جوڑیں",
+        body: "ایسا نمبر جو ابھی واٹس ایپ پر نہیں۔ فیس بک سے لاگ اِن، نمبر، کوڈ — اور hashChat تیار۔",
+      },
+      businessApp: {
+        title: "واٹس ایپ بزنس ایپ والا نمبر",
+        body: "نمبر وہی رہتا ہے اور ایپ فون پر چلتی رہتی ہے۔ کچھ چھوڑے بغیر hashChat سے جوڑیں۔",
       },
     },
   },

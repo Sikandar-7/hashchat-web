@@ -1,4 +1,12 @@
-import { CURRENCY, founder, plans, site } from "@/lib/content";
+import {
+  CURRENCY,
+  founder,
+  plans,
+  setupVideoKeys,
+  setupVideos,
+  setupVideosPublished,
+  site,
+} from "@/lib/content";
 import { localeMeta, t, type Locale } from "@/lib/i18n";
 
 /**
@@ -108,11 +116,26 @@ export function StructuredData({ locale }: { locale: Locale }) {
     inLanguage: "en-PK",
   };
 
-  // One graph rather than four separate script tags — the @id
-  // references above only resolve if the nodes share a document.
+  // The setup reels, so they can show up in Google's video results.
+  // Per-locale @id for the same reason as the FAQ: the name and
+  // description are in this page's language.
+  const videos = setupVideoKeys.map((key) => ({
+    "@type": "VideoObject",
+    "@id": `${pageUrl}#video-${key}`,
+    name: copy.videos.items[key].title,
+    description: copy.videos.items[key].body,
+    thumbnailUrl: new URL(setupVideos[key].poster, site.url).toString(),
+    contentUrl: new URL(setupVideos[key].src, site.url).toString(),
+    uploadDate: setupVideosPublished,
+    duration: setupVideos[key].duration,
+    publisher: { "@id": `${site.url}/#organization` },
+  }));
+
+  // One graph rather than separate script tags — the @id references
+  // above only resolve if the nodes share a document.
   const graph = {
     "@context": "https://schema.org",
-    "@graph": [organization, person, website, software, faqPage],
+    "@graph": [organization, person, website, software, faqPage, ...videos],
   };
 
   return (
