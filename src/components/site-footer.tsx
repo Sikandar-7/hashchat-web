@@ -41,8 +41,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {c.faq}
           </a>
           {/* The features list and every plan already promise an Android
-              app; this hands it over through Google Play. Phones without
-              Play get the APK from /download. */}
+              app; this hands it over through Google Play, the only way to
+              get it since the website APK was retired (23 Nov 2026). */}
           <a
             href={site.playStore}
             target="_blank"

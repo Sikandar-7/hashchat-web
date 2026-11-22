@@ -97,7 +97,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
           {/* The app the features and plans promise, one tap from the top
               of the page instead of only in the footer. Google Play, which
-              installs and updates it; /download keeps the APK fallback. */}
+              installs and updates it (the website APK was retired 23 Nov 2026). */}
           <a
             href={site.playStore}
             target="_blank"

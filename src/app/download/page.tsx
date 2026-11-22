@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, Play } from "lucide-react";
+import { Play } from "lucide-react";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -17,16 +17,18 @@ import { AutoDownload } from "./auto-download";
  * Play listing by itself; Play installs it, or shows "Update" over the
  * old app.
  *
- * Every build — Play's and the APK below — is signed with the same key and
- * package name, so each installs as an update over the other: login and
- * chats stay. The APK stays for phones without Google Play.
+ * Google Play is the only way in. The sideloaded APK that used to be
+ * offered here was retired on 23 Nov 2026 (owner's call: the app is
+ * distributed through Play). An older copy installed from the website is
+ * signed with the same key and package name, so Play's "Update" installs
+ * over it and login and chats stay.
  */
 const PAGE_PATH = "/download";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
 
 export const metadata: Metadata = {
   title: "Download the Android app",
-  description: `Get ${site.name} for Android on Google Play, or download the APK.`,
+  description: `Get ${site.name} for Android on Google Play.`,
   alternates: { canonical: PAGE_URL },
 };
 
@@ -66,17 +68,6 @@ export default function DownloadPage() {
           >
             <Play className="size-5 fill-current" aria-hidden />
             Get it on Google Play
-          </a>
-          <a
-            href={site.androidApk}
-            download
-            className="inline-flex items-center gap-2 text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline"
-          >
-            <Download className="size-4" aria-hidden />
-            No Google Play on your phone? Download the APK
-            <span className="text-ink-faint" dir="ltr">
-              ({site.androidApkVersion} · {site.androidApkSize})
-            </span>
           </a>
         </div>
 

@@ -27,15 +27,10 @@ export const site = {
   // already promise. Until now the site claimed it and gave no way to
   // get it.
   //
-  // On Google Play since 21 Oct 2026 (Pakistan only for now), which is now
-  // the main link: Play installs and updates it by itself. The APK in
-  // /public stays as the fallback for phones without Play; it is signed
-  // with the same key, so either one updates the other. Its version and
-  // size stay visible because a sideloaded APK never auto-updates.
+  // On Google Play since 21 Oct 2026 (Pakistan only for now) — the only way
+  // to get it: Play installs and updates it by itself. The website APK
+  // (2.1.1) was retired on 23 Nov 2026.
   playStore: "https://play.google.com/store/apps/details?id=com.sikandar.wacrm",
-  androidApk: "/hashchat-v2.1.1.apk",
-  androidApkVersion: "2.1.1",
-  androidApkSize: "24.6 MB",
 } as const;
 
 /**
