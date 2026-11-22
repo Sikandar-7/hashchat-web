@@ -137,7 +137,7 @@ export function Pricing({ locale }: { locale: Locale }) {
               {c.rateUtility}
             </dt>
             <dd className="mt-1 text-sm font-semibold" dir="ltr">
-              ~Rs 2.8 / message
+              ~Rs 4.2 / message
             </dd>
           </div>
           <div>
@@ -145,7 +145,7 @@ export function Pricing({ locale }: { locale: Locale }) {
               {c.rateReply}
             </dt>
             <dd className="mt-1 text-sm font-semibold text-brand-teal">
-              {c.rateFree}
+              {c.rateReplyValue}
             </dd>
           </div>
         </dl>

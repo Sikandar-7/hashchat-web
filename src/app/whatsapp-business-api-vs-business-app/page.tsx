@@ -34,7 +34,7 @@ const PAGE_PATH = "/whatsapp-business-api-vs-business-app";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
 const PUBLISHED = "2026-08-18";
 /** Last real change to what the page says. Keep sitemap.ts in step. */
-const UPDATED = "2026-09-13";
+const UPDATED = "2026-11-23";
 
 export const metadata: Metadata = {
   // Root template appends " — hashChat"; keep this side under ~49 so the
@@ -323,8 +323,9 @@ export default function ApiVsAppPage() {
               <li className="leading-relaxed">
                 <strong className="text-ink">4. Get templates approved.</strong>{" "}
                 Anything you send outside a 24-hour reply window has to be an
-                approved template. Replies inside that window are free and need
-                no approval.
+                approved template. Replies inside that window need no approval,
+                and the first 1,000 a month on each number are free (Meta
+                charges after that, since 1 October 2026).
               </li>
             </ol>
             <p className="mt-5 leading-relaxed text-ink-muted">

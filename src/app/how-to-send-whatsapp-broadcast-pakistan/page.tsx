@@ -17,7 +17,8 @@ import { founder, plans, site, waLink } from "@/lib/content";
  * needing the API at all.
  *
  * Rates are quoted to match the pricing guide exactly (marketing
- * ~PKR 13.20, utility ~PKR 2.79, service free). If Meta moves them,
+ * ~PKR 13.20, utility ~PKR 4.19, service 1,000/month free then ~PKR 4.19
+ * — Meta's Pakistan card from 1 Oct 2026). If Meta moves them,
  * both pages change together — see the pricing guide, which is the one
  * people land on for numbers.
  *
@@ -26,7 +27,7 @@ import { founder, plans, site, waLink } from "@/lib/content";
 
 const PAGE_PATH = "/how-to-send-whatsapp-broadcast-pakistan";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
-const UPDATED = "2026-08-19";
+const UPDATED = "2026-11-23";
 
 export const metadata: Metadata = {
   // Root template appends " — hashChat"; keep this under ~49 characters.
@@ -55,8 +56,8 @@ const CATEGORIES = [
   {
     kind: "Utility",
     use: "Order confirmations, delivery updates, appointment reminders — tied to something the customer did.",
-    rate: "~PKR 2.79 / message",
-    note: "Roughly a fifth of the marketing rate. Worth structuring for.",
+    rate: "~PKR 4.19 / message",
+    note: "Roughly a third of the marketing rate. Worth structuring for.",
   },
   {
     kind: "Authentication",
@@ -67,8 +68,8 @@ const CATEGORIES = [
   {
     kind: "Service (not a template)",
     use: "Any free-form reply within 24 hours of the customer messaging you.",
-    rate: "Free",
-    note: "No approval needed. This is where automations and team replies live.",
+    rate: "1,000/month free, then ~PKR 4.19",
+    note: "No approval needed. This is where automations and team replies live — free for the first 1,000 a month on each number.",
   },
 ] as const;
 
@@ -115,7 +116,7 @@ const FAQ = [
   },
   {
     q: "What does a broadcast to 1,000 people cost?",
-    a: "At roughly PKR 13.20 per marketing message, about PKR 13,200 in Meta charges, plus your platform subscription. The same list on a utility template costs around PKR 2,790, which is why it is worth asking whether a message is genuinely promotional before sending it as one.",
+    a: "At roughly PKR 13.20 per marketing message, about PKR 13,200 in Meta charges, plus your platform subscription. The same list on a utility template costs around PKR 4,190, which is why it is worth asking whether a message is genuinely promotional before sending it as one.",
   },
   {
     q: "Can I broadcast to numbers I bought or scraped?",
@@ -428,8 +429,9 @@ export default function BroadcastGuidePage() {
                 <strong className="text-ink">
                   Have someone ready to answer.
                 </strong>{" "}
-                Replies land inside the free 24-hour window; a broadcast nobody
-                answers wastes the part you paid for.
+                Replies land inside the 24-hour window, where the first 1,000 a
+                month are free; a broadcast nobody answers wastes the part you
+                paid for.
               </li>
               <li>
                 <strong className="text-ink">Do the arithmetic first.</strong>{" "}

@@ -241,6 +241,8 @@ interface Copy {
     rateUtility: string;
     rateReply: string;
     rateFree: string;
+    /** The replies row's value: 1,000 a month free per number, then charged (Meta, 1 Oct 2026). */
+    rateReplyValue: string;
     rateNote: string;
   };
   faq: {
@@ -350,7 +352,7 @@ const roman: Copy = {
     ],
     limitsTitle: "Verification se asal mein kya milta hai",
     limitsLead:
-      "Badge nahi — limit. Meta har number par ginta hai ke aap ek din mein kitne ALAG logon ko khud se message bhej sakte hain. Verification se pehle aur baad ka farq yeh hai:",
+      "Badge nahi — limit. Meta aap ke poore business (portfolio) par ginta hai ke aap ek din mein kitne ALAG logon ko khud se message bhej sakte hain — portfolio ke saare numbers yahi limit share karte hain. Verification se pehle aur baad ka farq yeh hai:",
     limitsWithoutLabel: "Verification ke baghair",
     limitsWithLabel: "Business Verification ke baad",
     limitsUnit: "alag log / 24 ghante",
@@ -450,11 +452,11 @@ const roman: Copy = {
     items: {
       "01": {
         title: "Account banayein",
-        body: "Email se sign up karein, plan chunein aur payment ki screenshot upload kar dein.",
+        body: "Email se sign up karein — ek minute ka kaam.",
       },
       "02": {
         title: "WhatsApp jorein",
-        body: "Naya number, ya wohi jo aapki WhatsApp Business app mein chal raha hai — app chalti rehti hai. Aapka number, aapka account — hum beech mein nahi aate.",
+        body: "Naya number, ya wohi jo aapki WhatsApp Business app mein chal raha hai — app chalti rehti hai. Phir plan chunein aur payment ki screenshot upload karein — verify hote hi hashChat khul jata hai.",
       },
       "03": {
         title: "Team ko bulayein",
@@ -543,8 +545,9 @@ const roman: Copy = {
     rateUtility: "Utility (order, reminder)",
     rateReply: "Customer ka jawab (24h)",
     rateFree: "Free",
+    rateReplyValue: "1,000/mahina free, phir ~Rs 4.2",
     rateNote:
-      "Yeh Meta ke rates hain aur woh inhein waqtan fauqtan badalta rehta hai. Automations, flows aur team ke jawab — sab 24-ghante wale free hisse mein aate hain.",
+      "Yeh Meta ke rates hain (1 October 2026 se) aur Meta inhein waqtan fauqtan badalta hai. Customer ke 24 ghante ke andar jawab — automations, flows aur team ke — har number par mahine ke pehle 1,000 free hain, phir Meta charge karta hai; is ke liye Meta account mein card lagana zaroori hai.",
   },
   faq: {
     eyebrow: "FAQ",
@@ -572,15 +575,15 @@ const roman: Copy = {
       },
       {
         q: "Message bhejne ka koi alag kharcha hai?",
-        a: "Haan, aur woh Meta leta hai — hum nahi. Meta har message par charge karta hai aur rate is par hai ke message kis qism ka hai. Pakistan mein takreeban: marketing (broadcast, offers) ~Rs 13 per message; utility (order update, reminder) ~Rs 2.8 per message. Sab se ahem: customer ke apne message ka jawab agar 24 ghante ke andar diya jaye to woh bilkul FREE hai — automations, auto-replies aur team ke jawab sab isi mein aate hain. Yeh rates Meta khud waqtan fauqtan badalta rehta hai.",
+        a: "Haan, aur woh Meta leta hai — hum nahi. Meta har message par charge karta hai aur rate is par hai ke message kis qism ka hai. Pakistan mein takreeban (1 October 2026 se): marketing (broadcast, offers) ~Rs 13 per message; utility (order update, reminder) ~Rs 4.2 per message. Customer ke apne message ka jawab 24 ghante ke andar — automations, auto-replies aur team ke jawab — har number par mahine ke pehle 1,000 free hain, us ke baad ~Rs 4.2 per message. Is ke liye Meta account mein card lagana zaroori hai, warna 1,000 ke baad jawab deliver nahi hote. Yeh rates Meta khud waqtan fauqtan badalta rehta hai.",
       },
       {
         q: "Shuru kaise karein?",
-        a: "Email se account banayein, plan chunein aur payment ki screenshot upload kar dein. Hum verify kar ke plan chalu kar dete hain — phir apna WhatsApp number jor lein. Setup dus minute ka hai.",
+        a: "Email se account banayein aur apna WhatsApp number jor lein. Phir plan chunein aur payment ki screenshot upload kar dein — hum verify kar ke plan chalu kar dete hain. Setup dus minute ka hai.",
       },
       {
         q: "Payment kaise karni hoti hai?",
-        a: "Bank transfer, JazzCash ya Easypaisa. Payment ki screenshot upload kar dein, hum verify kar ke plan chalu kar dete hain.",
+        a: "SadaPay ya Easypaisa. Payment ki screenshot ya transaction ID upload kar dein, hum verify kar ke plan chalu kar dete hain.",
       },
       {
         q: "Data kahan rehta hai, aur kya mera hai?",
@@ -694,7 +697,7 @@ const en: Copy = {
     ],
     limitsTitle: "What verification actually buys you",
     limitsLead:
-      "Not the badge — the limit. Meta caps how many DIFFERENT people each number can message first in a day. Here is the difference verification makes:",
+      "Not the badge — the limit. Meta caps how many DIFFERENT people your business can message first in a day — the limit belongs to your business portfolio, and all its numbers share it. Here is the difference verification makes:",
     limitsWithoutLabel: "Without verification",
     limitsWithLabel: "After Business Verification",
     limitsUnit: "unique people / 24 hours",
@@ -794,11 +797,11 @@ const en: Copy = {
     items: {
       "01": {
         title: "Create an account",
-        body: "Sign up with your email, pick a plan and upload your payment screenshot.",
+        body: "Sign up with your email — it takes a minute.",
       },
       "02": {
         title: "Connect WhatsApp",
-        body: "Use a new number, or the one already on your WhatsApp Business app — the app keeps working. Your number, your account; we never sit in the middle.",
+        body: "Use a new number, or the one already on your WhatsApp Business app — the app keeps working. Then pick a plan and upload your payment screenshot — hashChat opens as soon as it is verified.",
       },
       "03": {
         title: "Invite your team",
@@ -887,8 +890,9 @@ const en: Copy = {
     rateUtility: "Utility (order, reminder)",
     rateReply: "Reply to a customer (24h)",
     rateFree: "Free",
+    rateReplyValue: "1,000/month free, then ~Rs 4.2",
     rateNote:
-      "These are Meta's rates and Meta changes them from time to time. Automations, flows and your team's replies all fall inside the free 24-hour window.",
+      "These are Meta's rates (from 1 October 2026) and Meta changes them from time to time. Replies within 24 hours of a customer writing — automations, flows and your team's — are free for the first 1,000 a month on each number; after that Meta charges, and it needs a payment card on your Meta account.",
   },
   faq: {
     eyebrow: "FAQ",
@@ -916,15 +920,15 @@ const en: Copy = {
       },
       {
         q: "Is there a separate cost to send messages?",
-        a: "Yes, and Meta charges it — not us. Meta charges per message and the rate depends on the message type. In Pakistan, roughly: marketing (broadcasts, offers) ~Rs 13 per message; utility (order updates, reminders) ~Rs 2.8 per message. The important part: replying to a customer's own message within 24 hours is completely FREE — automations, auto-replies and your team's answers all fall inside that. Meta revises these rates from time to time.",
+        a: "Yes, and Meta charges it — not us. Meta charges per message and the rate depends on the message type. In Pakistan, roughly (from 1 October 2026): marketing (broadcasts, offers) ~Rs 13 per message; utility (order updates, reminders) ~Rs 4.2 per message. Replies to a customer's own message within 24 hours — automations, auto-replies and your team's answers — are free for the first 1,000 a month on each number, then ~Rs 4.2 each. That needs a payment card on your Meta account; without one, replies past the first 1,000 are not delivered. Meta revises these rates from time to time.",
       },
       {
         q: "How do I get started?",
-        a: "Create an account with your email, pick a plan and upload your payment screenshot. We verify it and switch your plan on — then connect your WhatsApp number. Setup takes about ten minutes.",
+        a: "Create an account with your email and connect your WhatsApp number. Then pick a plan and upload your payment screenshot — we verify it and switch your plan on. Setup takes about ten minutes.",
       },
       {
         q: "How do I pay?",
-        a: "Bank transfer, JazzCash or Easypaisa. Upload the payment screenshot and we verify it and switch your plan on.",
+        a: "SadaPay or Easypaisa. Upload the payment screenshot or transaction ID and we verify it and switch your plan on.",
       },
       {
         q: "Where does my data live, and is it mine?",
@@ -1038,7 +1042,7 @@ const ur: Copy = {
     ],
     limitsTitle: "تصدیق سے اصل میں کیا ملتا ہے",
     limitsLead:
-      "بیج نہیں — لِمٹ۔ میٹا ہر نمبر پر گنتا ہے کہ آپ ایک دن میں کتنے الگ لوگوں کو خود سے پیغام بھیج سکتے ہیں۔ تصدیق سے پہلے اور بعد کا فرق یہ ہے:",
+      "بیج نہیں — لِمٹ۔ میٹا آپ کے پورے بزنس (پورٹ فولیو) پر گنتا ہے کہ آپ ایک دن میں کتنے الگ لوگوں کو خود سے پیغام بھیج سکتے ہیں — پورٹ فولیو کے سارے نمبر یہی لِمٹ بانٹتے ہیں۔ تصدیق سے پہلے اور بعد کا فرق یہ ہے:",
     limitsWithoutLabel: "تصدیق کے بغیر",
     limitsWithLabel: "بزنس ویریفکیشن کے بعد",
     limitsUnit: "الگ لوگ / 24 گھنٹے",
@@ -1138,11 +1142,11 @@ const ur: Copy = {
     items: {
       "01": {
         title: "اکاؤنٹ بنائیں",
-        body: "ای میل سے سائن اپ کریں، پلان چنیں اور ادائیگی کا اسکرین شاٹ اپ لوڈ کر دیں۔",
+        body: "ای میل سے سائن اپ کریں — ایک منٹ کا کام۔",
       },
       "02": {
         title: "واٹس ایپ جوڑیں",
-        body: "نیا نمبر، یا وہی جو آپ کی واٹس ایپ بزنس ایپ میں چل رہا ہے — ایپ چلتی رہتی ہے۔ آپ کا نمبر، آپ کا اکاؤنٹ — ہم بیچ میں نہیں آتے۔",
+        body: "نیا نمبر، یا وہی جو آپ کی واٹس ایپ بزنس ایپ میں چل رہا ہے — ایپ چلتی رہتی ہے۔ پھر پلان چنیں اور ادائیگی کا اسکرین شاٹ اپ لوڈ کریں — تصدیق ہوتے ہی hashChat کھل جاتا ہے۔",
       },
       "03": {
         title: "ٹیم کو بلائیں",
@@ -1231,8 +1235,9 @@ const ur: Copy = {
     rateUtility: "یوٹیلیٹی (آرڈر، یاد دہانی)",
     rateReply: "کسٹمر کا جواب (24 گھنٹے)",
     rateFree: "مفت",
+    rateReplyValue: "ہر ماہ 1,000 مفت، پھر ~4.2 روپے",
     rateNote:
-      "یہ میٹا کے ریٹ ہیں اور وہ انہیں وقتاً فوقتاً بدلتا رہتا ہے۔ آٹومیشن، فلو اور ٹیم کے جواب — سب 24 گھنٹے والے مفت حصے میں آتے ہیں۔",
+      "یہ میٹا کے ریٹ ہیں (1 اکتوبر 2026 سے) اور میٹا انہیں وقتاً فوقتاً بدلتا ہے۔ کسٹمر کو 24 گھنٹے کے اندر جواب — آٹومیشن، فلو اور ٹیم کے — ہر نمبر پر مہینے کے پہلے 1,000 مفت ہیں، پھر میٹا چارج کرتا ہے؛ اس کے لیے میٹا اکاؤنٹ میں کارڈ لگانا ضروری ہے۔",
   },
   faq: {
     eyebrow: "سوالات",
@@ -1260,15 +1265,15 @@ const ur: Copy = {
       },
       {
         q: "پیغام بھیجنے کا کوئی الگ خرچ ہے؟",
-        a: "ہاں، اور وہ میٹا لیتا ہے — ہم نہیں۔ میٹا ہر پیغام پر چارج کرتا ہے اور ریٹ اس پر ہے کہ پیغام کس قسم کا ہے۔ پاکستان میں تقریباً: مارکیٹنگ (براڈکاسٹ، آفرز) ~13 روپے فی پیغام؛ یوٹیلیٹی (آرڈر اپ ڈیٹ، یاد دہانی) ~2.8 روپے فی پیغام۔ سب سے اہم: کسٹمر کے اپنے پیغام کا جواب اگر 24 گھنٹے کے اندر دیا جائے تو وہ بالکل مفت ہے — آٹومیشن، خودکار جواب اور ٹیم کے جواب سب اسی میں آتے ہیں۔ یہ ریٹ میٹا خود وقتاً فوقتاً بدلتا رہتا ہے۔",
+        a: "ہاں، اور وہ میٹا لیتا ہے — ہم نہیں۔ میٹا ہر پیغام پر چارج کرتا ہے اور ریٹ اس پر ہے کہ پیغام کس قسم کا ہے۔ پاکستان میں تقریباً (1 اکتوبر 2026 سے): مارکیٹنگ (براڈکاسٹ، آفرز) ~13 روپے فی پیغام؛ یوٹیلیٹی (آرڈر اپ ڈیٹ، یاد دہانی) ~4.2 روپے فی پیغام۔ کسٹمر کے اپنے پیغام کا جواب 24 گھنٹے کے اندر — آٹومیشن، خودکار جواب اور ٹیم کے جواب — ہر نمبر پر مہینے کے پہلے 1,000 مفت ہیں، اس کے بعد ~4.2 روپے فی پیغام۔ اس کے لیے میٹا اکاؤنٹ میں کارڈ لگانا ضروری ہے، ورنہ 1,000 کے بعد جواب نہیں پہنچتے۔ یہ ریٹ میٹا خود وقتاً فوقتاً بدلتا رہتا ہے۔",
       },
       {
         q: "شروع کیسے کریں؟",
-        a: "ای میل سے اکاؤنٹ بنائیں، پلان چنیں اور ادائیگی کا اسکرین شاٹ اپ لوڈ کر دیں۔ ہم تصدیق کر کے پلان چالو کر دیتے ہیں — پھر اپنا واٹس ایپ نمبر جوڑ لیں۔ سیٹ اپ دس منٹ کا ہے۔",
+        a: "ای میل سے اکاؤنٹ بنائیں اور اپنا واٹس ایپ نمبر جوڑ لیں۔ پھر پلان چنیں اور ادائیگی کا اسکرین شاٹ اپ لوڈ کر دیں — ہم تصدیق کر کے پلان چالو کر دیتے ہیں۔ سیٹ اپ دس منٹ کا ہے۔",
       },
       {
         q: "ادائیگی کیسے کرنی ہوتی ہے؟",
-        a: "بینک ٹرانسفر، جاز کیش یا ایزی پیسہ۔ ادائیگی کا اسکرین شاٹ اپ لوڈ کر دیں، ہم تصدیق کر کے پلان چالو کر دیتے ہیں۔",
+        a: "صدا پے یا ایزی پیسہ۔ ادائیگی کا اسکرین شاٹ یا ٹرانزیکشن آئی ڈی اپ لوڈ کر دیں، ہم تصدیق کر کے پلان چالو کر دیتے ہیں۔",
       },
       {
         q: "ڈیٹا کہاں رہتا ہے، اور کیا میرا ہے؟",

@@ -22,7 +22,7 @@ import { founder, plans, site, waLink } from "@/lib/content";
 
 const PAGE_PATH = "/whatsapp-business-api-pricing-pakistan";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
-const UPDATED = "2026-08-18";
+const UPDATED = "2026-11-23";
 
 export const metadata: Metadata = {
   // The root template appends " — hashChat" (11 chars), so anything past
@@ -51,24 +51,24 @@ const META_RATES = [
   {
     kind: "Utility",
     use: "Order updates, delivery alerts, payment reminders",
-    rate: "~PKR 2.79",
+    rate: "~PKR 4.19",
   },
   {
     kind: "Authentication",
     use: "One-time passcodes, login verification",
-    rate: "~PKR 2.79",
+    rate: "~PKR 4.19",
   },
   {
     kind: "Service",
     use: "Any reply within 24 hours of the customer's own message",
-    rate: "Free",
+    rate: "First 1,000 a month free, then ~PKR 4.19",
   },
 ] as const;
 
 const FAQ = [
   {
     q: "Is the WhatsApp Business API free?",
-    a: "The API itself has no licence fee from Meta, but sending messages costs money and you need a platform to actually use it. In Pakistan a marketing message is around PKR 13.20 and a utility message around PKR 2.79. Replying to a customer within 24 hours of their message is free.",
+    a: "The API itself has no licence fee from Meta, but sending messages costs money and you need a platform to actually use it. In Pakistan a marketing message is around PKR 13.20 and a utility message around PKR 4.19. Replies within 24 hours of a customer's message are free for the first 1,000 a month on each number, then about PKR 4.19 each (since 1 October 2026).",
   },
   {
     q: "Why do providers advertise '0% markup'?",
@@ -80,7 +80,7 @@ const FAQ = [
   },
   {
     q: "How much will 1,000 broadcast messages cost?",
-    a: "At roughly PKR 13.20 per marketing message, about PKR 13,200 in Meta charges, plus your platform subscription. Utility messages are far cheaper at around PKR 2.79, so an order-update flow costs a fraction of a promotional blast.",
+    a: "At roughly PKR 13.20 per marketing message, about PKR 13,200 in Meta charges, plus your platform subscription. Utility messages are cheaper at around PKR 4.19, so an order-update flow costs about a third of a promotional blast.",
   },
   {
     q: "Do I need the API, or is the WhatsApp Business app enough?",
@@ -210,7 +210,7 @@ export default function PricingGuidePage() {
                       <td className="px-4 py-3 text-ink-muted">{r.use}</td>
                       <td
                         className={`px-4 py-3 text-right font-semibold ${
-                          r.rate === "Free" ? "text-brand-teal" : ""
+                          r.kind === "Service" ? "text-brand-teal" : ""
                         }`}
                       >
                         {r.rate}
@@ -222,17 +222,20 @@ export default function PricingGuidePage() {
             </div>
 
             <p className="mt-5 leading-relaxed text-ink-muted">
-              The free row is the one that changes the maths. Every reply you
-              send within 24 hours of a customer writing to you costs nothing
-              — and that covers auto-replies, chatbot flows and your team
-              answering by hand. A business that mostly <em>responds</em> pays
-              Meta almost nothing. The cost lands when you start the
-              conversation.
+              Replies are still the cheap part. Each number gets 1,000 replies
+              a month free — anything sent within 24 hours of a customer
+              writing to you, including auto-replies, chatbot flows and your
+              team answering by hand. After that each reply costs about PKR
+              4.19 (Meta started charging these on 1 October 2026), and without
+              a payment card on your Meta account replies past the first 1,000
+              are not delivered at all. A business that mostly{" "}
+              <em>responds</em> still pays Meta little; the cost lands when you
+              start the conversation.
             </p>
 
             <p className="mt-4 leading-relaxed text-ink-muted">
               Meta revises this rate card periodically; Pakistan&rsquo;s rates last
-              moved in April 2026. Treat any figure — including this one — as
+              moved on 1 October 2026. Treat any figure — including this one — as
               worth re-checking before you budget a large campaign.
             </p>
           </section>
@@ -297,15 +300,18 @@ export default function PricingGuidePage() {
                 <strong className="text-ink">~PKR 13,200</strong> to Meta
               </li>
               <li>
-                Every reply to those customers within 24 hours ={" "}
-                <strong className="text-brand-teal">PKR 0</strong>
+                Replies to those customers within 24 hours ={" "}
+                <strong className="text-brand-teal">
+                  free for the first 1,000 a month
+                </strong>
+                , then ~PKR 4.19 each
               </li>
               <li>Platform subscription = whatever your plan costs</li>
             </ul>
             <p className="mt-4 leading-relaxed text-ink-muted">
               Switch that broadcast to a utility message — an order update
               rather than an offer — and the same 1,000 sends cost around PKR
-              2,790 instead. Message type, not volume, is usually the biggest
+              4,190 instead. Message type, not volume, is usually the biggest
               lever on the bill.
             </p>
           </section>

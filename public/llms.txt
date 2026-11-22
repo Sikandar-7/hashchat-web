@@ -28,9 +28,9 @@ at once — something the standard WhatsApp Business app does not allow.
 
 ## Pricing
 
-Prices are monthly, in Pakistani Rupees. To start, you sign up, pick
-a plan and pay (bank transfer, JazzCash or Easypaisa); the plan is
-switched on once the payment is verified.
+Prices are monthly, in Pakistani Rupees. To start, you sign up and
+connect your WhatsApp number, then pick a plan and pay (SadaPay or
+Easypaisa); the plan is switched on once the payment is verified.
 
 | Plan | Price | Team members | Contacts | Broadcast msgs/month |
 |---|---|---|---|---|
@@ -43,18 +43,19 @@ Every plan also has a one-time setup fee of PKR 3,000.
 Pro adds automations, flows, AI replies and API access. Business makes
 members, contacts and broadcasts unlimited and adds priority support.
 
-Payment is by bank transfer, JazzCash or Easypaisa, confirmed by
-uploading a receipt.
+Payment is by SadaPay or Easypaisa, confirmed by uploading a
+screenshot or transaction ID.
 
 ## Costs that are not ours
 
 Meta charges per message sent, separately from hashChat's subscription.
-In Pakistan the approximate rates are PKR 13 for a marketing message
-(broadcasts, offers) and PKR 2.8 for a utility message (order updates,
-reminders). Replying to a customer within 24 hours of their own message
-is free, including automated replies, and Meta additionally allows a
-number of free service conversations each month. Meta revises these
-rates periodically, most recently in April 2026.
+In Pakistan the approximate rates are PKR 13.2 for a marketing message
+(broadcasts, offers) and PKR 4.2 for a utility message (order updates,
+reminders). Replies within 24 hours of a customer's own message,
+including automated replies, are free for the first 1,000 a month on
+each business phone number and about PKR 4.2 each after that; Meta
+needs a payment card on the business's Meta account for those. Meta
+revises these rates periodically, most recently on 1 October 2026.
 
 ## Ownership
 
