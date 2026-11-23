@@ -360,7 +360,14 @@ export default function ApiVsAppPage() {
               chats come in only once, at connect time.
             </p>
             <p className="mt-4 leading-relaxed text-ink-muted">
-              Meta sets the conditions, and they are worth reading first:
+              Meta sets the conditions, and they are worth reading first (the{" "}
+              <Link
+                href="/whatsapp-coexistence-keep-business-app"
+                className="text-brand-sky hover:underline"
+              >
+                coexistence guide
+              </Link>{" "}
+              has all of them):
             </p>
             <ul className="mt-4 space-y-3 leading-relaxed text-ink-muted">
               <li>

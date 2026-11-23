@@ -371,11 +371,21 @@ export default function BroadcastGuidePage() {
             <p className="mt-4 leading-relaxed text-ink-muted">
               Above 2,000 there is no form to fill in. It moves on its own —
               upward within about six hours when quality holds and you are
-              actually using half of what you have, and{" "}
-              <strong className="text-ink">back down</strong> after a campaign
-              that draws blocks and reports. This is the mechanism behind most
-              of the &ldquo;my number got restricted&rdquo; stories in this
-              market.
+              actually using half of what you have. A campaign that draws
+              blocks and reports works the other way: templates that collect
+              negative feedback are flagged and can be{" "}
+              <strong className="text-ink">paused or disabled</strong>, and a
+              number whose messages were blocked or flagged as spam too often
+              can be restricted in how much it may send. That is the mechanism
+              behind most of the &ldquo;my number got restricted&rdquo;
+              stories in this market. The{" "}
+              <Link
+                href="/whatsapp-business-api-messaging-limits"
+                className="text-brand-sky hover:underline"
+              >
+                messaging limits guide
+              </Link>{" "}
+              has every level and what counts.
             </p>
           </section>
 

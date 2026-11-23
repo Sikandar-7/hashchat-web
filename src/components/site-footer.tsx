@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { PlayBadge } from "@/components/play-badge";
 import { site } from "@/lib/content";
+import { guideSlugs, guides } from "@/lib/guides";
 import { localeMeta, t, type Locale } from "@/lib/i18n";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -59,6 +60,26 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </a>
         </nav>
       </div>
+
+      {/* Every guide, from every page. Until 23 Nov 2026 nothing on the
+          landing pages linked to them, so they were reachable only from
+          each other and the sitemap. Guides are English on every locale:
+          that is the language their queries are typed in. */}
+      <nav
+        aria-label={c.guides}
+        className="mx-auto mt-10 max-w-6xl border-t border-line/60 px-5 pt-6 text-sm"
+      >
+        <p className="font-medium text-ink-muted">{c.guides}</p>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2" dir="ltr" lang="en">
+          {guideSlugs.map((slug) => (
+            <li key={slug}>
+              <Link href={`/${slug}`} className="text-ink-faint hover:text-ink">
+                {guides[slug].label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-4 border-t border-line/60 px-5 pt-6 text-sm text-ink-faint sm:flex-row sm:items-center sm:justify-between">
         <p>

@@ -253,6 +253,8 @@ interface Copy {
   cta: { title: string; lead: string; primary: string; secondary: string };
   footer: {
     blurb: string;
+    /** Heading of the footer's row of guide links. */
+    guides: string;
     features: string;
     pricing: string;
     faq: string;
@@ -599,6 +601,7 @@ const roman: Copy = {
   },
   footer: {
     blurb: `${site.tagline}. Lahore, Pakistan se banaya gaya.`,
+    guides: "Guides",
     features: "Features",
     pricing: "Pricing",
     faq: "FAQ",
@@ -944,6 +947,7 @@ const en: Copy = {
   },
   footer: {
     blurb: `${site.tagline}. Built in Lahore, Pakistan.`,
+    guides: "Guides",
     features: "Features",
     pricing: "Pricing",
     faq: "FAQ",
@@ -1289,6 +1293,7 @@ const ur: Copy = {
   },
   footer: {
     blurb: "ٹیموں کے لیے واٹس ایپ CRM۔ لاہور، پاکستان میں بنایا گیا۔",
+    guides: "رہنمائی",
     features: "خصوصیات",
     pricing: "قیمت",
     faq: "سوالات",

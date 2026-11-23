@@ -107,6 +107,20 @@ time.
   approval and categories work, how the daily messaging tier is earned
   rather than bought, and what 1,000 messages cost:
   https://hashchat.uk/how-to-send-whatsapp-broadcast-pakistan
+- Several people on one WhatsApp number — what the WhatsApp Business
+  app's linked devices allow (the phone plus up to four), where they
+  stop, and what a shared inbox on the API adds:
+  https://hashchat.uk/whatsapp-shared-inbox-multiple-users
+- Keeping the WhatsApp Business app on the API (Meta's coexistence) —
+  what syncs (up to six months of one-to-one chats, contacts), what
+  switches off in the app (broadcast lists, disappearing, view-once and
+  live location messages), and how to connect:
+  https://hashchat.uk/whatsapp-coexistence-keep-business-app
+- WhatsApp Business API messaging limits — the most unique people a
+  business can message outside a customer service window in 24 hours,
+  shared across the business portfolio; 250, 2,000, 10,000, 100,000,
+  unlimited, and how each is reached:
+  https://hashchat.uk/whatsapp-business-api-messaging-limits
 
 ## Links
 
