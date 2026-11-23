@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { founder, plans, site, waLink } from "@/lib/content";
+import { guides } from "@/lib/guides";
 
 /**
  * The fourth query the ad research surfaced, and the one that costs
@@ -27,7 +28,8 @@ import { founder, plans, site, waLink } from "@/lib/content";
 
 const PAGE_PATH = "/how-to-send-whatsapp-broadcast-pakistan";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
-const UPDATED = "2026-11-23";
+/** First live / last real change to what the page says — src/lib/guides.ts. */
+const { published: PUBLISHED, updated: UPDATED } = guides["how-to-send-whatsapp-broadcast-pakistan"];
 
 export const metadata: Metadata = {
   // Root template appends " — hashChat"; keep this under ~49 characters.
@@ -134,7 +136,7 @@ export default function BroadcastGuidePage() {
         headline: "How to Send a WhatsApp Broadcast in Pakistan",
         description:
           "Why broadcasts reach almost nobody, how template approval works, how daily limits grow, and what a broadcast actually costs in Pakistan.",
-        datePublished: UPDATED,
+        datePublished: PUBLISHED,
         dateModified: UPDATED,
         inLanguage: "en-PK",
         // Attributed to the person, not just the brand. The @id resolves

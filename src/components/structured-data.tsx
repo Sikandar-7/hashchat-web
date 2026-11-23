@@ -7,7 +7,29 @@ import {
   setupVideosPublished,
   site,
 } from "@/lib/content";
+import { LANDING_UPDATED } from "@/lib/guides";
 import { localeMeta, t, type Locale } from "@/lib/i18n";
+
+/**
+ * The Android app as its own entity, pointing at its Play listing. Shared
+ * with /download so both pages describe the same node (@id). No offers or
+ * rating: the app is free to install but useless without a paid plan, and
+ * there are no public reviews to cite.
+ */
+export const androidApp = {
+  "@type": "MobileApplication",
+  "@id": `${site.url}/#android-app`,
+  name: site.name,
+  operatingSystem: "Android",
+  applicationCategory: "BusinessApplication",
+  url: `${site.url}/download`,
+  installUrl: site.playStore,
+  downloadUrl: site.playStore,
+  sameAs: [site.playStore],
+  publisher: { "@id": `${site.url}/#organization` },
+  description:
+    "The mobile app for hashChat: the team's shared WhatsApp inbox, calls, contacts, broadcasts and push notifications on Android.",
+} as const;
 
 /**
  * JSON-LD for search engines and AI answer engines.
@@ -76,6 +98,8 @@ export function StructuredData({ locale }: { locale: Locale }) {
   const software = {
     "@type": "SoftwareApplication",
     "@id": `${site.url}/#software`,
+    // The Android app is the same product on the phone.
+    hasPart: { "@id": `${site.url}/#android-app` },
     name: site.name,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "CRM",
@@ -107,6 +131,20 @@ export function StructuredData({ locale }: { locale: Locale }) {
     })),
   };
 
+  // This page itself, so it carries a date: answer engines weigh how
+  // recent a source is, and the landing page had none (only the guides).
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: copy.meta.title,
+    description: copy.meta.description,
+    inLanguage: meta.htmlLang,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#software` },
+    dateModified: LANDING_UPDATED,
+  };
+
   const website = {
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
@@ -135,7 +173,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
   // above only resolve if the nodes share a document.
   const graph = {
     "@context": "https://schema.org",
-    "@graph": [organization, person, website, software, faqPage, ...videos],
+    "@graph": [organization, person, website, webPage, software, androidApp, faqPage, ...videos],
   };
 
   return (

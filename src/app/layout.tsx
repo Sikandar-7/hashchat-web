@@ -34,12 +34,14 @@ const SITE_URL = "https://hashchat.uk";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // English defaults: the root and every guide and legal page are English
+  // (since 2026-09-13). /roman and /ur set their own.
   title: {
-    default: "hashChat — WhatsApp CRM for teams",
+    default: "hashChat — WhatsApp CRM & Team Inbox for Pakistan",
     template: "%s — hashChat",
   },
   description:
-    "Ek shared WhatsApp inbox jise poori team chala sake. Contacts, sales pipelines, broadcasts aur automations — sab ek jagah.",
+    "One shared WhatsApp Business API inbox for your whole team, with contacts, sales pipelines, broadcasts, automations and an Android app.",
   keywords: [
     "WhatsApp CRM",
     "shared WhatsApp inbox",
@@ -55,9 +57,9 @@ export const metadata: Metadata = {
     // Without it some scrapers guess, and a wrong guess changes which
     // regional preview a platform shows.
     locale: "en_PK",
-    title: "hashChat — WhatsApp CRM for teams",
+    title: "hashChat — WhatsApp CRM & Team Inbox for Pakistan",
     description:
-      "Ek shared WhatsApp inbox jise poori team chala sake. Contacts, pipelines, broadcasts aur automations — sab ek jagah.",
+      "One shared WhatsApp Business API inbox for your whole team, with contacts, sales pipelines, broadcasts, automations and an Android app.",
     // A static file, not a generated route: social scrapers fetch once
     // and do not retry, so an OG endpoint that is cold or erroring at
     // the moment a link is first shared costs you the preview for good.
@@ -66,14 +68,14 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "hashChat — poori team ka ek WhatsApp inbox",
+        alt: "hashChat — one WhatsApp inbox for your whole team",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "hashChat — WhatsApp CRM for teams",
-    description: "Ek shared WhatsApp inbox jise poori team chala sake.",
+    title: "hashChat — WhatsApp CRM & Team Inbox for Pakistan",
+    description: "One shared WhatsApp inbox your whole team can run.",
     images: ["/og.png"],
   },
   alternates: { canonical: SITE_URL },

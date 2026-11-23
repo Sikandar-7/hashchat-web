@@ -4,6 +4,7 @@ import { Play } from "lucide-react";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { androidApp } from "@/components/structured-data";
 import { site } from "@/lib/content";
 
 import { AutoDownload } from "./auto-download";
@@ -28,9 +29,22 @@ const PAGE_URL = `${site.url}${PAGE_PATH}`;
 
 export const metadata: Metadata = {
   title: "Download the Android app",
-  description: `Get ${site.name} for Android on Google Play.`,
+  description: `Get ${site.name} for Android on Google Play: your team's shared WhatsApp Business inbox, calls, contacts and broadcasts on the phone, with push notifications.`,
   alternates: { canonical: PAGE_URL },
 };
+
+/**
+ * What the app does, kept to what the Play listing (and the app) actually
+ * offer — see Desktop/HashChat/hashChat-PlayStore/full-description.txt.
+ */
+const FEATURES = [
+  "Every customer chat of the team's WhatsApp Business number, with push notifications",
+  "Photos, videos, voice notes and documents up to 100 MB; several at once",
+  "Quick replies, also with a photo, video, voice note or file — type / to pick one",
+  "Answer WhatsApp Business calls, even with the phone locked",
+  "Contacts, sales pipelines and broadcasts",
+  "Recent chats open even on a weak connection",
+] as const;
 
 const STEPS = [
   "Tap “Get it on Google Play” — the Play Store opens on hashChat.",
@@ -39,8 +53,26 @@ const STEPS = [
 ] as const;
 
 export default function DownloadPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      androidApp,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: site.url },
+          { "@type": "ListItem", position: 2, name: "Android app", item: PAGE_URL },
+        ],
+      },
+    ],
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Our own static content; no user input reaches it.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SiteNav locale="en" />
       <AutoDownload href={site.playStore} />
 
@@ -70,6 +102,22 @@ export default function DownloadPage() {
             Get it on Google Play
           </a>
         </div>
+
+        <section className="mt-12">
+          <h2 className="font-display text-xl font-bold">What the app does</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink-muted">
+            {FEATURES.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          <p className="mt-4 leading-relaxed text-ink-muted">
+            It works with a {site.name} account: sign up at{" "}
+            <Link href="/" className="underline hover:text-ink">
+              hashchat.uk
+            </Link>
+            , or ask your workspace owner for an invite.
+          </p>
+        </section>
 
         <section className="mt-12 rounded-2xl border border-line bg-surface/60 p-7">
           <h2 className="font-display text-xl font-bold">Installing it</h2>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { legal, site } from "@/lib/content";
+import { guideSlugs, guides, LANDING_UPDATED } from "@/lib/guides";
 import { hrefLangs } from "@/lib/i18n";
 
 /**
@@ -22,48 +23,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // should list only URLs that answer 200.
     {
       url: site.url,
-      lastModified: new Date(),
+      lastModified: new Date(LANDING_UPDATED),
       changeFrequency: "monthly",
       priority: 1,
       alternates: { languages: hrefLangs },
     },
     {
       url: `${site.url}/roman`,
-      lastModified: new Date(),
+      lastModified: new Date(LANDING_UPDATED),
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: { languages: hrefLangs },
     },
     {
       url: `${site.url}/ur`,
-      lastModified: new Date(),
+      lastModified: new Date(LANDING_UPDATED),
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: { languages: hrefLangs },
     },
-    {
-      url: `${site.url}/whatsapp-business-api-pricing-pakistan`,
-      lastModified: new Date("2026-08-18"),
-      changeFrequency: "monthly",
+    // The guides, dated from the same table their Article schema reads
+    // (src/lib/guides.ts), so a revision moves both at once.
+    ...guideSlugs.map((slug) => ({
+      url: `${site.url}/${slug}`,
+      lastModified: new Date(guides[slug].updated),
+      changeFrequency: "monthly" as const,
       priority: 0.8,
-    },
+    })),
+    // The Android app's page: it is where the site's Play links land.
     {
-      url: `${site.url}/whatsapp-business-api-vs-business-app`,
-      lastModified: new Date("2026-09-13"),
+      url: `${site.url}/download`,
+      lastModified: new Date(LANDING_UPDATED),
       changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${site.url}/whatsapp-green-tick-verification-pakistan`,
-      lastModified: new Date("2026-08-19"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${site.url}/how-to-send-whatsapp-broadcast-pakistan`,
-      lastModified: new Date("2026-08-19"),
-      changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.6,
     },
     // The legal pages. Listed rather than hidden: /privacy and
     // /data-deletion are the URLs Meta's app settings point at, and a

@@ -274,9 +274,9 @@ interface Copy {
 
 const roman: Copy = {
   meta: {
-    title: "hashChat — WhatsApp CRM for teams",
+    title: "hashChat — Pakistan ka WhatsApp CRM aur team inbox",
     description:
-      "Ek shared WhatsApp inbox jise poori team chala sake. Contacts, sales pipelines, broadcasts aur automations — sab ek jagah.",
+      "Poori team ke liye ek shared WhatsApp Business API inbox: contacts, sales pipelines, broadcasts, automations aur Android app. Lahore mein bana.",
   },
   nav: {
     features: "Features",
@@ -620,9 +620,9 @@ const roman: Copy = {
 
 const en: Copy = {
   meta: {
-    title: "hashChat — WhatsApp CRM for teams",
+    title: "hashChat — WhatsApp CRM & Team Inbox for Pakistan",
     description:
-      "One shared WhatsApp inbox your whole team can run. Contacts, sales pipelines, broadcasts and automations — in one place.",
+      "One shared WhatsApp Business API inbox for your whole team, with contacts, sales pipelines, broadcasts, automations and an Android app. Made in Lahore.",
   },
   nav: {
     features: "Features",
@@ -965,9 +965,9 @@ const en: Copy = {
 
 const ur: Copy = {
   meta: {
-    title: "hashChat — ٹیموں کے لیے واٹس ایپ CRM",
+    title: "hashChat — پاکستان کا واٹس ایپ CRM اور ٹیم اِن باکس",
     description:
-      "ایک مشترکہ واٹس ایپ اِن باکس جسے پوری ٹیم چلا سکے۔ رابطے، سیلز پائپ لائن، براڈکاسٹ اور آٹومیشن — سب ایک جگہ۔",
+      "پوری ٹیم کے لیے ایک مشترکہ واٹس ایپ بزنس API اِن باکس: رابطے، سیلز پائپ لائن، براڈکاسٹ، آٹومیشن اور اینڈرائیڈ ایپ۔ لاہور میں بنی۔",
   },
   nav: {
     features: "خصوصیات",

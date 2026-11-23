@@ -13,8 +13,7 @@ export const metadata: Metadata = {
   description: copy.meta.description,
   alternates: { canonical: `${site.url}/roman`, languages: hrefLangs },
   // The image is repeated because a page's `openGraph` replaces the
-  // layout's rather than merging -- see src/app/page.tsx. The twitter
-  // card is left to the layout, whose line is already Roman Urdu.
+  // layout's rather than merging -- see src/app/page.tsx.
   openGraph: {
     type: "website",
     url: `${site.url}/roman`,
@@ -30,6 +29,13 @@ export const metadata: Metadata = {
         alt: "hashChat — poori team ka ek WhatsApp inbox",
       },
     ],
+  },
+  // Its own card: the layout's defaults are English.
+  twitter: {
+    card: "summary_large_image",
+    title: copy.meta.title,
+    description: copy.meta.description,
+    images: ["/og.png"],
   },
 };
 

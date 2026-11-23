@@ -34,8 +34,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  // The layout's twitter card carries the Roman Urdu line; this page is
-  // English.
+  // Its own card, so it carries this page's exact title and description.
   twitter: {
     card: "summary_large_image",
     title: copy.meta.title,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { founder, plans, site, waLink } from "@/lib/content";
+import { guides } from "@/lib/guides";
 
 /**
  * The highest-demand query in this market, answered properly.
@@ -22,7 +23,8 @@ import { founder, plans, site, waLink } from "@/lib/content";
 
 const PAGE_PATH = "/whatsapp-business-api-pricing-pakistan";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
-const UPDATED = "2026-11-23";
+/** First live / last real change to what the page says — src/lib/guides.ts. */
+const { published: PUBLISHED, updated: UPDATED } = guides["whatsapp-business-api-pricing-pakistan"];
 
 export const metadata: Metadata = {
   // The root template appends " — hashChat" (11 chars), so anything past
@@ -98,7 +100,7 @@ export default function PricingGuidePage() {
         headline: "WhatsApp Business API Pricing in Pakistan (2026)",
         description:
           "Meta's per-message rates for Pakistan, what platforms charge on top, and which messages are free.",
-        datePublished: UPDATED,
+        datePublished: PUBLISHED,
         dateModified: UPDATED,
         inLanguage: "en-PK",
         // Attributed to the person, not just the brand. The @id resolves

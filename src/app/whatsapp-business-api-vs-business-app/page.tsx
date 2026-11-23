@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { founder, plans, site, waLink } from "@/lib/content";
+import { guides } from "@/lib/guides";
 
 /**
  * The decision every buyer makes before they shop for a platform.
@@ -32,9 +33,8 @@ import { founder, plans, site, waLink } from "@/lib/content";
 
 const PAGE_PATH = "/whatsapp-business-api-vs-business-app";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
-const PUBLISHED = "2026-08-18";
-/** Last real change to what the page says. Keep sitemap.ts in step. */
-const UPDATED = "2026-11-23";
+/** First live / last real change to what the page says — src/lib/guides.ts. */
+const { published: PUBLISHED, updated: UPDATED } = guides["whatsapp-business-api-vs-business-app"];
 
 export const metadata: Metadata = {
   // Root template appends " — hashChat"; keep this side under ~49 so the

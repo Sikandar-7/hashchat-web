@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { founder, plans, site, waLink } from "@/lib/content";
+import { guides } from "@/lib/guides";
 
 /**
  * The query this market searches most after pricing — and the one every
@@ -25,7 +26,8 @@ import { founder, plans, site, waLink } from "@/lib/content";
 
 const PAGE_PATH = "/whatsapp-green-tick-verification-pakistan";
 const PAGE_URL = `${site.url}${PAGE_PATH}`;
-const UPDATED = "2026-08-19";
+/** First live / last real change to what the page says — src/lib/guides.ts. */
+const { published: PUBLISHED, updated: UPDATED } = guides["whatsapp-green-tick-verification-pakistan"];
 
 export const metadata: Metadata = {
   // Root template appends " — hashChat"; keep this under ~49 characters
@@ -103,7 +105,7 @@ export default function GreenTickPage() {
         headline: "WhatsApp Green Tick in Pakistan: What It Actually Takes",
         description:
           "What the WhatsApp verified badge really is, the two routes to it, why it cannot be bought, and what you can control instead.",
-        datePublished: UPDATED,
+        datePublished: PUBLISHED,
         dateModified: UPDATED,
         inLanguage: "en-PK",
         // Attributed to the person, not just the brand. The @id resolves

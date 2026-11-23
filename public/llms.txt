@@ -9,6 +9,8 @@ hashChat connects to a business's own WhatsApp Business number through
 the WhatsApp Business API, so several people can work the same number
 at once — something the standard WhatsApp Business app does not allow.
 
+Last updated: 23 November 2026.
+
 ## What it does
 
 - **Shared team inbox** — one WhatsApp number worked by the whole team,
@@ -23,7 +25,15 @@ at once — something the standard WhatsApp Business app does not allow.
   sequences, with buttons and handover to a human.
 - **AI replies** — answers drawn from the account's own knowledge base,
   handing over to the team when a conversation goes beyond it.
-- **Android app** — with push notifications.
+- **Keep the WhatsApp Business app** (Pro and Business plans) — the
+  number already used in the WhatsApp Business app can be connected
+  while the app keeps working on the phone (Meta calls this
+  coexistence), bringing recent one-to-one chats along.
+- **WhatsApp Business calls** — answered by the team from the panel or
+  the phone.
+- **Android app** on Google Play — push notifications, calls, photos,
+  videos, voice notes and documents up to 100 MB:
+  https://play.google.com/store/apps/details?id=com.sikandar.wacrm
 - **Public API** and an MCP server.
 
 ## Pricing
@@ -57,6 +67,20 @@ each business phone number and about PKR 4.2 each after that; Meta
 needs a payment card on the business's Meta account for those. Meta
 revises these rates periodically, most recently on 1 October 2026.
 
+## Quick answers
+
+- Who is it for? Small and medium businesses in Pakistan whose team
+  answers customers on one WhatsApp number.
+- Is there a free trial? No. You create an account, connect WhatsApp,
+  then choose a plan.
+- Do I need a green tick? No. The WhatsApp Business API works without
+  the verified badge, and no provider can guarantee one.
+- Can I keep my current number? Yes. It stays on your own WhatsApp
+  Business account; on Pro and Business it can keep running in the
+  WhatsApp Business app at the same time.
+- Is there a phone app? Yes, for Android on Google Play. The web app is
+  at https://app.hashchat.uk.
+
 ## Ownership
 
 The WhatsApp number stays on the business's own WhatsApp Business
@@ -88,4 +112,6 @@ time.
 
 - Site: https://hashchat.uk
 - App: https://app.hashchat.uk
+- Android app: https://hashchat.uk/download
+- LinkedIn: https://www.linkedin.com/company/hashchatuk
 - Company: https://buraqtech.uk
