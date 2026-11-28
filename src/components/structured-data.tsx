@@ -162,7 +162,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
     "@id": `${pageUrl}#video-${key}`,
     name: copy.videos.items[key].title,
     description: copy.videos.items[key].body,
-    thumbnailUrl: new URL(setupVideos[key].poster, site.url).toString(),
+    thumbnailUrl: new URL(setupVideos[key].thumbnail, site.url).toString(),
     contentUrl: new URL(setupVideos[key].src, site.url).toString(),
     uploadDate: setupVideosPublished,
     duration: setupVideos[key].duration,

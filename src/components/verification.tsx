@@ -136,7 +136,7 @@ export function Verification({ locale }: { locale: Locale }) {
               href={metaLimits.docsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+              className="text-ink-muted underline underline-offset-4 hover:text-ink"
             >
               developers.facebook.com
             </a>

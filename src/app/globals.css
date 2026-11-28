@@ -30,7 +30,8 @@
   --color-line: #232840;
   --color-ink: #f2f4fb;
   --color-ink-muted: #a2a9c4;
-  --color-ink-faint: #6f7794;
+  /* 5.1:1 or better on bg/surface/surface-2 (was #6f7794: 3.9–4.5, under AA). */
+  --color-ink-faint: #838ba8;
 
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

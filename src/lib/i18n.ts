@@ -47,6 +47,13 @@ export interface LocaleMeta {
   /** BCP-47. `ur-Latn-PK` is the registered way to say Urdu in Latin
    *  script — not a tag anyone invented for this site. */
   htmlLang: string;
+  /**
+   * hreflang for this version, always with the region: the site is on a
+   * .uk domain, which Google reads as "a strong signal… explicitly intended
+   * for" the UK (Search Central, managing multi-regional sites). hreflang
+   * with -PK is one of the signals that says Pakistan instead.
+   */
+  hreflang: string;
   ogLocale: string;
 }
 
@@ -60,6 +67,7 @@ export const LOCALES: readonly LocaleMeta[] = [
     href: "/",
     dir: "ltr",
     htmlLang: "en",
+    hreflang: "en-PK",
     ogLocale: "en_PK",
   },
   {
@@ -69,6 +77,7 @@ export const LOCALES: readonly LocaleMeta[] = [
     href: "/roman",
     dir: "ltr",
     htmlLang: "ur-Latn-PK",
+    hreflang: "ur-Latn-PK",
     ogLocale: "en_PK",
   },
   {
@@ -78,6 +87,7 @@ export const LOCALES: readonly LocaleMeta[] = [
     href: "/ur",
     dir: "rtl",
     htmlLang: "ur-PK",
+    hreflang: "ur-PK",
     ogLocale: "ur_PK",
   },
 ] as const;
@@ -1321,6 +1331,6 @@ export const t = (locale: Locale): Copy => copy[locale] ?? copy[DEFAULT_LOCALE];
  * serve: English is the one of our three they are most likely to read.
  */
 export const hrefLangs = Object.fromEntries([
-  ...LOCALES.map((l) => [l.htmlLang, new URL(l.href, site.url).toString()]),
+  ...LOCALES.map((l) => [l.hreflang, new URL(l.href, site.url).toString()]),
   ["x-default", site.url],
 ]) as Record<string, string>;

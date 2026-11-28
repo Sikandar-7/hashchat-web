@@ -10,14 +10,16 @@ export function Hero({ locale }: { locale: Locale }) {
     <section className="relative overflow-hidden">
       {/* Aurora bloom behind the headline. Two soft radial washes in the
           logo's own indigo and teal — decorative, so it is aria-hidden
-          and sits behind everything with no hit area. `blur-3xl` keeps
-          the edges off the type. */}
+          and sits behind everything with no hit area. Drawn as radial
+          gradients, not `blur-3xl` circles: a 64px blur over a 46rem
+          element was a large part of the mobile main-thread time
+          (Lighthouse, 28 Nov 2026) for the same soft edge. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute left-1/2 top-[-18rem] size-[46rem] -translate-x-1/2 rounded-full bg-brand-indigo/25 blur-3xl" />
-        <div className="absolute left-[62%] top-[-8rem] size-[30rem] rounded-full bg-brand-teal/15 blur-3xl" />
+        <div className="absolute left-1/2 top-[-18rem] size-[46rem] -translate-x-1/2" style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--color-brand-indigo) 25%, transparent), transparent)" }} />
+        <div className="absolute left-[62%] top-[-8rem] size-[30rem]" style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--color-brand-teal) 15%, transparent), transparent)" }} />
         {/* Hairline grid, fading out before it reaches the copy. */}
         <div
           className="absolute inset-0 opacity-[0.18] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000,transparent)]"

@@ -11,7 +11,6 @@ export function PlayBadge({ className = "" }: { className?: string }) {
       href={site.playStore}
       target="_blank"
       rel="noopener"
-      aria-label="Get it on Google Play"
       className={`inline-flex h-12 items-center gap-2.5 rounded-xl border border-white/25 bg-black px-3.5 text-white transition-opacity hover:opacity-85 ${className}`}
     >
       <svg viewBox="0 0 30 32" className="h-7 w-auto shrink-0" aria-hidden>
@@ -21,7 +20,7 @@ export function PlayBadge({ className = "" }: { className?: string }) {
         <path d="M21.7 11.1L3.9.9C2.8.3 1.9.4 1.3 1L16.6 16.2z" fill="#00F076" />
       </svg>
       <span className="flex flex-col items-start leading-none" dir="ltr">
-        <span className="text-[9px] font-medium uppercase tracking-wide">Get it on</span>
+        <span className="text-[9px] font-medium uppercase tracking-wide">Get it on</span>{" "}
         <span className="mt-0.5 text-[19px] font-semibold tracking-tight">Google Play</span>
       </span>
     </a>

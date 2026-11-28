@@ -13,7 +13,8 @@ export function Cta({ locale }: { locale: Locale }) {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-0 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-indigo/20 blur-3xl"
+            className="pointer-events-none absolute left-1/2 top-0 size-[28rem] -translate-x-1/2 -translate-y-1/2"
+            style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--color-brand-indigo) 20%, transparent), transparent)" }}
           />
 
           <h2 className="relative font-display text-3xl font-bold tracking-tight sm:text-4xl">

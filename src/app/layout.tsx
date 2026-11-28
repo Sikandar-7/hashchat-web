@@ -28,6 +28,11 @@ const nastaliq = Noto_Nastaliq_Urdu({
   subsets: ["arabic"],
   weight: ["400", "600"],
   display: "swap",
+  // Not preloaded: as a <link rel=preload> it was fetched on every page —
+  // ~240 KB, the heaviest thing on the English homepage and most of its
+  // 5 s mobile LCP (Lighthouse, 28 Nov 2026). Without it the browser
+  // downloads the font only where Urdu text uses it (/ur).
+  preload: false,
 });
 
 const SITE_URL = "https://hashchat.uk";

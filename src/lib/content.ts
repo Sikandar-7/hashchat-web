@@ -162,16 +162,25 @@ export const setupVideoKeys = ["newNumber", "businessApp"] as const;
 
 export const setupVideos: Record<
   (typeof setupVideoKeys)[number],
-  { src: string; poster: string; duration: string }
+  {
+    src: string;
+    /** What the page shows: 540x960 WebP, ~25 KB (the JPG was 110 KB for a 300 px slot). */
+    poster: string;
+    /** Full-size JPG for the VideoObject schema's thumbnailUrl. */
+    thumbnail: string;
+    duration: string;
+  }
 > = {
   newNumber: {
     src: "/videos/connect-new-number.mp4",
-    poster: "/videos/connect-new-number.jpg",
+    poster: "/videos/connect-new-number.webp",
+    thumbnail: "/videos/connect-new-number.jpg",
     duration: "PT1M20S",
   },
   businessApp: {
     src: "/videos/connect-whatsapp-business-app.mp4",
-    poster: "/videos/connect-whatsapp-business-app.jpg",
+    poster: "/videos/connect-whatsapp-business-app.webp",
+    thumbnail: "/videos/connect-whatsapp-business-app.jpg",
     duration: "PT1M22S",
   },
 };

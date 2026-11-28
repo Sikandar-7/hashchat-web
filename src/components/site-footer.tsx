@@ -112,7 +112,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           {c.productOfBefore}
           <a
             href={site.companyUrl}
-            className="text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            className="text-ink-muted underline underline-offset-4 hover:text-ink"
           >
             {site.company}
           </a>

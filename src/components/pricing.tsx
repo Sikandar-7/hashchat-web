@@ -70,12 +70,14 @@ export function Pricing({ locale }: { locale: Locale }) {
                     billed by Meta, straight to the customer's own card.
                     Said on the card, where the number is read, not only
                     in the box below. */}
-                <a
-                  href="#meta-charges"
-                  className="mt-1 block text-xs text-ink-faint underline-offset-2 hover:text-ink-muted hover:underline"
-                >
-                  {c.broadcastsMetaNote}
-                </a>
+                <dd className="mt-1">
+                  <a
+                    href="#meta-charges"
+                    className="block text-xs text-ink-faint underline-offset-2 hover:text-ink-muted hover:underline"
+                  >
+                    {c.broadcastsMetaNote}
+                  </a>
+                </dd>
               </div>
             </dl>
 

@@ -36,7 +36,10 @@ export function LanguageSwitcher({
             <li key={l.code}>
               <Link
                 href={l.href}
-                hrefLang={l.htmlLang}
+                hrefLang={l.hreflang}
+                // On load these prefetched all three landing pages
+                // (~55 KB) for a switch most visitors never make.
+                prefetch={false}
                 lang={l.htmlLang}
                 aria-current={active ? "true" : undefined}
                 className={`block rounded-[6px] px-2 py-1 text-xs font-medium transition-colors ${
