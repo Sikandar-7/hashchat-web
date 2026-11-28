@@ -1,5 +1,7 @@
 import { ArrowRight, ShieldCheck, Ban } from "lucide-react";
 
+import Link from "next/link";
+
 import { waLink } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
 
@@ -62,6 +64,16 @@ export function BanProblem({ locale }: { locale: Locale }) {
                 promising the opposite. */}
             <p className="mt-6 text-sm leading-relaxed text-ink-faint">
               {c.disclaimer}
+            </p>
+            {/* WhatsApp's own rules on bans and appeals (English guide). */}
+            <p className="mt-3 text-sm">
+              <Link
+                href="/whatsapp-number-banned"
+                hrefLang="en"
+                className="font-medium text-brand-sky underline underline-offset-4"
+              >
+                {c.guideLink}
+              </Link>
             </p>
 
             <a

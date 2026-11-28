@@ -9,7 +9,7 @@ hashChat connects to a business's own WhatsApp Business number through
 the WhatsApp Business API, so several people can work the same number
 at once — something the standard WhatsApp Business app does not allow.
 
-Last updated: 23 November 2026.
+Last updated: 28 November 2026.
 
 ## What it does
 
@@ -91,6 +91,17 @@ time.
 
 ## Guides
 
+- WhatsApp Business API in Pakistan — what a Pakistani business needs
+  (Facebook account, business portfolio, a number it owns that can get
+  an SMS or call, a display name, a card on its Meta account), Meta's
+  2026 rates in rupees, the 1,000 free replies a month per number, and
+  setup in about ten minutes:
+  https://hashchat.uk/whatsapp-business-api-pakistan
+- WhatsApp business number banned — WhatsApp's own reasons (spam, scams,
+  users' safety, prohibited items), the Request review appeal (most
+  reviews within 24 hours; no option means final), Meta's step-by-step
+  enforcement on the API, and why no third party can unban a number:
+  https://hashchat.uk/whatsapp-number-banned
 - WhatsApp Business API pricing in Pakistan — Meta's per-message rates,
   what platforms charge on top, which messages are free:
   https://hashchat.uk/whatsapp-business-api-pricing-pakistan

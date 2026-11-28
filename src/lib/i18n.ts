@@ -145,6 +145,8 @@ interface Copy {
     footnote: string;
   };
   ban: {
+    /** Link to the English ban guide (/whatsapp-number-banned). */
+    guideLink: string;
     eyebrow: string;
     titleLead: string;
     titleAccent: string;
@@ -218,6 +220,8 @@ interface Copy {
     title: string;
     lead: string;
     items: Record<StepKey, { title: string; body: string }>;
+    /** Link to the English guide /whatsapp-business-api-pakistan. */
+    guideLink: string;
   };
   videos: {
     eyebrow: string;
@@ -315,6 +319,7 @@ const roman: Copy = {
     footnote: "Aapka apna WhatsApp number · Lahore se banaya gaya ·",
   },
   ban: {
+    guideLink: "Number ban ho gaya to kya karein — poori guide",
     eyebrow: "Sab se aam masla",
     titleLead: "Ads chalate hi",
     titleAccent: "number ban ho jata hai?",
@@ -458,6 +463,7 @@ const roman: Copy = {
     },
   },
   how: {
+    guideLink: "Pakistan mein WhatsApp Business API — kya chahiye aur kitne ka parta hai",
     eyebrow: "Kaise chalta hai",
     title: "Teen qadam, aur aap chal parre",
     lead: "Koi installation nahi, koi developer nahi. Dus minute mein setup.",
@@ -661,6 +667,7 @@ const en: Copy = {
     footnote: "Your own WhatsApp number · Built in Lahore ·",
   },
   ban: {
+    guideLink: "If a number is banned: what to do — the full guide",
     eyebrow: "The most common problem",
     titleLead: "Number gets banned",
     titleAccent: "the moment you run ads?",
@@ -804,6 +811,7 @@ const en: Copy = {
     },
   },
   how: {
+    guideLink: "WhatsApp Business API in Pakistan — what you need and what it costs",
     eyebrow: "How it works",
     title: "Three steps and you're running",
     lead: "No installation, no developer. Set up in ten minutes.",
@@ -1007,6 +1015,7 @@ const ur: Copy = {
     footnote: "آپ کا اپنا واٹس ایپ نمبر · لاہور میں بنایا گیا ·",
   },
   ban: {
+    guideLink: "نمبر بین ہو جائے تو کیا کریں — مکمل گائیڈ",
     eyebrow: "سب سے عام مسئلہ",
     titleLead: "ایڈ چلاتے ہی",
     titleAccent: "نمبر بند ہو جاتا ہے؟",
@@ -1150,6 +1159,7 @@ const ur: Copy = {
     },
   },
   how: {
+    guideLink: "پاکستان میں واٹس ایپ بزنس API — کیا چاہیے اور کتنے کا پڑتا ہے",
     eyebrow: "کیسے چلتا ہے",
     title: "تین قدم، اور آپ چل پڑے",
     lead: "کوئی انسٹالیشن نہیں، کوئی ڈویلپر نہیں۔ دس منٹ میں سیٹ اپ۔",

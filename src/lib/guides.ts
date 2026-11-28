@@ -12,6 +12,11 @@
  * Order is the footer's order.
  */
 export const guides = {
+  "whatsapp-business-api-pakistan": {
+    published: "2026-11-28",
+    updated: "2026-11-28",
+    label: "WhatsApp Business API in Pakistan",
+  },
   "whatsapp-business-api-pricing-pakistan": {
     published: "2026-08-18",
     updated: "2026-11-23",
@@ -41,6 +46,11 @@ export const guides = {
     published: "2026-11-23",
     updated: "2026-11-23",
     label: "WhatsApp messaging limits",
+  },
+  "whatsapp-number-banned": {
+    published: "2026-11-28",
+    updated: "2026-11-28",
+    label: "WhatsApp number banned?",
   },
   "whatsapp-green-tick-verification-pakistan": {
     published: "2026-08-19",

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { stepKeys } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
 import { Section } from "./section";
@@ -31,6 +33,16 @@ export function HowItWorks({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ol>
+      {/* The full walk-through for Pakistan, in English like every guide. */}
+      <p className="mt-10 text-sm">
+        <Link
+          href="/whatsapp-business-api-pakistan"
+          hrefLang="en"
+          className="font-medium text-brand-sky underline underline-offset-4"
+        >
+          {c.guideLink}
+        </Link>
+      </p>
     </Section>
   );
 }
