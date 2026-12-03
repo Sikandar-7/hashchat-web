@@ -534,6 +534,65 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="font-display text-2xl font-bold">
+              Ads in the web panel, and cookies
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              Workspaces on the Basic and Pro plans see ads in the {site.name}{" "}
+              web panel. Workspaces on the Business plan see none. Each ad is a
+              separate frame loaded from hashchat.uk, and the ads in it are
+              served by Google AdSense, a Google service. The frame comes from a
+              different site than the panel, so the ad code inside it cannot
+              read the panel page: your conversations, contacts and other
+              workspace data are never given to Google for advertising.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              Third-party vendors, including Google, use cookies to serve ads
+              based on a visitor&rsquo;s prior visits to this website or other
+              websites. Google&rsquo;s use of advertising cookies enables it
+              and its partners to serve ads to you based on your visits to this
+              site and/or other sites on the Internet. Google explains this at{" "}
+              <a
+                href="https://policies.google.com/technologies/partner-sites"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-sky hover:underline"
+              >
+                How Google uses information from sites or apps that use our
+                services
+              </a>
+              .
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              You can opt out of personalised advertising in{" "}
+              <a
+                href="https://adssettings.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-sky hover:underline"
+              >
+                Google&rsquo;s Ads Settings
+              </a>
+              , or opt out of some other vendors&rsquo; use of cookies for
+              personalised advertising at{" "}
+              <a
+                href="https://www.aboutads.info/choices/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-sky hover:underline"
+              >
+                aboutads.info
+              </a>
+              . In the European Economic Area and the United Kingdom, Google&rsquo;s
+              consent form is shown before any personalised ad is requested.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              Apart from these ad frames, {site.name} itself does not use
+              advertising or tracking cookies.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-2xl font-bold">
               Who else sees it
             </h2>
             <p className="mt-4 leading-relaxed text-ink-muted">
@@ -582,15 +641,17 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong className="text-ink">Nobody else</strong>, apart from
-                Google AdMob as described under &ldquo;Advertising in the Android
-                app&rdquo;, and unless the law requires it or you ask us to.
+                Google&rsquo;s ad services as described under &ldquo;Advertising
+                in the Android app&rdquo; and &ldquo;Ads in the web panel, and
+                cookies&rdquo;, and unless the law requires it or you ask us to.
               </li>
             </ul>
             <p className="mt-5 leading-relaxed text-ink-muted">
               We do not sell data. Your conversations, contacts and workspace
               data are never shared for anyone&rsquo;s marketing. The only
-              advertising data is what Google&rsquo;s AdMob SDK collects
-              directly on ad-supported plans, described above.
+              advertising data is what Google collects directly on ad-supported
+              plans — through the AdMob SDK in the Android app and through
+              AdSense in the web panel&rsquo;s ad frames — described above.
             </p>
           </section>
 
