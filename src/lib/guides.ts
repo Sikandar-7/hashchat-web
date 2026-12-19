@@ -76,6 +76,27 @@ export const guides = {
     summary:
       "What the verified badge is, why it cannot be bought or required, and both routes to getting it.",
   },
+  "whatsapp-api-media-file-size-limits": {
+    published: "2026-12-19",
+    updated: "2026-12-19",
+    label: "WhatsApp API file size limits",
+    summary:
+      "Photos up to 5 MB, video and audio 16 MB, documents 100 MB, why videos fail to send or play, and how voice notes work.",
+  },
+  "whatsapp-business-display-name-rules": {
+    published: "2026-12-19",
+    updated: "2026-12-19",
+    label: "WhatsApp display name rules",
+    summary:
+      "Meta's rules for the name customers see, the common reasons a name is rejected, and how to change it.",
+  },
+  "whatsapp-template-rejected": {
+    published: "2026-12-19",
+    updated: "2026-12-19",
+    label: "WhatsApp template rejected?",
+    summary:
+      "Meta's common reasons for rejecting a message template, with fixes, and how to find the reason and appeal.",
+  },
 } as const;
 
 export type GuideSlug = keyof typeof guides;

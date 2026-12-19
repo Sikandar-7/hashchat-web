@@ -9,7 +9,7 @@ hashChat connects to a business's own WhatsApp Business number through
 the WhatsApp Business API, so several people can work the same number
 at once — something the standard WhatsApp Business app does not allow.
 
-Last updated: 28 November 2026.
+Last updated: 19 December 2026.
 
 ## What it does
 
@@ -132,11 +132,31 @@ time.
   shared across the business portfolio; 250, 2,000, 10,000, 100,000,
   unlimited, and how each is reached:
   https://hashchat.uk/whatsapp-business-api-messaging-limits
+- WhatsApp API file size limits — photos up to 5 MB (JPEG, PNG, still
+  WebP, 4,096 px a side), video and audio 16 MB (H.264 with AAC; Android
+  doesn't play H.264 High with B-frames), documents 100 MB, voice notes
+  as OGG/Opus with a play button only up to 512 KB, files from customers
+  up to 100 MB:
+  https://hashchat.uk/whatsapp-api-media-file-size-limits
+- WhatsApp Business display name rules — Meta's naming guidelines (no
+  generic words or bare places, no "Official" or "Verified", no Meta or
+  WhatsApp, no offers, no web addresses, must match the business's
+  public branding), why names are rejected, and changing one (10 times
+  in 30 days, re-register within 14 days of approval):
+  https://hashchat.uk/whatsapp-business-display-name-rules
+- WhatsApp template rejected — Meta's common rejection reasons (variable
+  formatting, asking for full card, account or national ID numbers,
+  threatening wording, commerce policy, length, duplicates), where the
+  reason is shown, and appealing (decided within 24 hours):
+  https://hashchat.uk/whatsapp-template-rejected
+- All guides: https://hashchat.uk/guides
 
 ## Links
 
 - Site: https://hashchat.uk
 - App: https://app.hashchat.uk
 - Android app: https://hashchat.uk/download
+- About: https://hashchat.uk/about
+- Contact: https://hashchat.uk/contact
 - LinkedIn: https://www.linkedin.com/company/hashchatuk
 - Company: https://buraqtech.uk
