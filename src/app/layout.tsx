@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Nastaliq_Urdu, Plus_Jakarta_Sans } from "next/font/google";
 
+import { AdsenseSiteScript } from "@/components/adsense-site-script";
 import { adsense } from "@/lib/ads";
 import { legal } from "@/lib/content";
 
@@ -112,7 +113,11 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} ${nastaliq.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        {/* Google AdSense for ads on the site itself; React hoists it into <head>. */}
+        <AdsenseSiteScript />
+        {children}
+      </body>
     </html>
   );
 }

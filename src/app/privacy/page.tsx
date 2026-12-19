@@ -534,13 +534,15 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="font-display text-2xl font-bold">
-              Ads in the web panel, and cookies
+              Ads on this website and in the web panel, and cookies
             </h2>
             <p className="mt-4 leading-relaxed text-ink-muted">
-              Workspaces on the Basic and Pro plans see ads in the {site.name}{" "}
-              web panel. Workspaces on the Business plan see none. Each ad is a
-              separate frame loaded from hashchat.uk, and the ads in it are
-              served by Google AdSense, a Google service. The frame comes from a
+              Pages of this website, hashchat.uk, can show ads served by Google
+              AdSense, a Google service. Workspaces on the Basic and Pro plans
+              also see ads in the {site.name} web panel; workspaces on the
+              Business plan see none there. Each ad in the panel is a separate
+              frame loaded from hashchat.uk, served by the same AdSense. The
+              frame comes from a
               different site than the panel, so the ad code inside it cannot
               read the panel page: your conversations, contacts and other
               workspace data are never given to Google for advertising.
@@ -586,7 +588,8 @@ export default function PrivacyPage() {
               consent form is shown before any personalised ad is requested.
             </p>
             <p className="mt-4 leading-relaxed text-ink-muted">
-              Apart from these ad frames, {site.name} itself does not use
+              Apart from Google&rsquo;s ads on this website and in the
+              panel&rsquo;s ad frames, {site.name} itself does not use
               advertising or tracking cookies.
             </p>
           </section>
@@ -642,16 +645,17 @@ export default function PrivacyPage() {
               <li>
                 <strong className="text-ink">Nobody else</strong>, apart from
                 Google&rsquo;s ad services as described under &ldquo;Advertising
-                in the Android app&rdquo; and &ldquo;Ads in the web panel, and
-                cookies&rdquo;, and unless the law requires it or you ask us to.
+                in the Android app&rdquo; and &ldquo;Ads on this website and in
+                the web panel, and cookies&rdquo;, and unless the law requires it or you ask us to.
               </li>
             </ul>
             <p className="mt-5 leading-relaxed text-ink-muted">
               We do not sell data. Your conversations, contacts and workspace
               data are never shared for anyone&rsquo;s marketing. The only
-              advertising data is what Google collects directly on ad-supported
-              plans — through the AdMob SDK in the Android app and through
-              AdSense in the web panel&rsquo;s ad frames — described above.
+              advertising data is what Google collects directly through its
+              ads — the AdMob SDK in the Android app on ad-supported plans, and
+              AdSense on this website and in the web panel&rsquo;s ad frames —
+              described above.
             </p>
           </section>
 
