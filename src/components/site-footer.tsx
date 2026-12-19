@@ -79,6 +79,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        {/* The /guides index (19 Dec 2026): every guide with its summary. */}
+        <Link href="/guides" className="mt-4 inline-block text-ink-muted hover:text-ink">
+          {c.allGuides} &rarr;
+        </Link>
       </nav>
 
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-4 border-t border-line/60 px-5 pt-6 text-sm text-ink-faint sm:flex-row sm:items-center sm:justify-between">
@@ -105,6 +109,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </Link>
           <Link href="/data-deletion" className="hover:text-ink-muted">
             {c.deletion}
+          </Link>
+          {/* Who we are and how to reach us (19 Dec 2026) -- readers and
+              ad/app reviewers look for both, and neither page existed. */}
+          <Link href="/about" className="hover:text-ink-muted">
+            {c.about}
+          </Link>
+          <Link href="/contact" className="hover:text-ink-muted">
+            {c.contact}
           </Link>
         </nav>
 

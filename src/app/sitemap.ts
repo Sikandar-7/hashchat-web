@@ -50,6 +50,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    // Every guide on one page, and who we are / how to reach us
+    // (added 19 Dec 2026).
+    {
+      url: `${site.url}/guides`,
+      lastModified: new Date(
+        guideSlugs.map((s) => guides[s].updated).sort().at(-1) ?? LANDING_UPDATED,
+      ),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${site.url}/about`,
+      lastModified: new Date("2026-12-19"),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
+      url: `${site.url}/contact`,
+      lastModified: new Date("2026-12-19"),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
     // The Android app's page: it is where the site's Play links land.
     {
       url: `${site.url}/download`,

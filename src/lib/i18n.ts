@@ -277,6 +277,9 @@ interface Copy {
     privacy: string;
     terms: string;
     deletion: string;
+    about: string;
+    contact: string;
+    allGuides: string;
     productOfBefore: string;
     productOfAfter: string;
     legalBefore: string;
@@ -626,6 +629,9 @@ const roman: Copy = {
     privacy: "Privacy",
     terms: "Terms",
     deletion: "Data delete karein",
+    about: "Hamare baare mein",
+    contact: "Rabta",
+    allGuides: "Saare guides",
     productOfBefore: "Ek product ",
     productOfAfter: " ka",
     legalBefore: `${site.name} ko `,
@@ -974,6 +980,9 @@ const en: Copy = {
     privacy: "Privacy",
     terms: "Terms",
     deletion: "Delete your data",
+    about: "About",
+    contact: "Contact",
+    allGuides: "All guides",
     productOfBefore: "A product of ",
     productOfAfter: "",
     legalBefore: `${site.name} is operated by `,
@@ -1322,6 +1331,9 @@ const ur: Copy = {
     privacy: "پرائیویسی",
     terms: "شرائط",
     deletion: "ڈیٹا ڈیلیٹ کریں",
+    about: "ہمارے بارے میں",
+    contact: "رابطہ",
+    allGuides: "تمام رہنمائی",
     productOfBefore: "ایک پروڈکٹ ",
     productOfAfter: " کا",
     legalBefore: `${site.name} کو `,
