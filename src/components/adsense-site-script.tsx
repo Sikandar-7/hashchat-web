@@ -1,7 +1,3 @@
-"use client";
-
-import { usePathname } from "next/navigation";
-
 import { adsense } from "@/lib/ads";
 
 /**
@@ -15,14 +11,10 @@ import { adsense } from "@/lib/ads";
  * <head> in the server HTML, where AdSense's guide puts it, and it carries no
  * data-nscript attribute for AdSense to warn about.
  *
- * Not on /ad-frame: the panel's ad slot loads the script itself for its own
- * ad unit, and Auto ads have no business inside that small frame. When Auto
- * ads are switched on, also exclude hashchat.uk/ad-frame in AdSense's page
- * exclusions, since the frame's own snippet would otherwise let them in.
+ * Rendered by app/(content)/layout.tsx only, which says which pages get it.
  */
 export function AdsenseSiteScript() {
-  const pathname = usePathname();
-  if (!adsense.client || pathname?.startsWith("/ad-frame")) return null;
+  if (!adsense.client) return null;
   return (
     <script
       async

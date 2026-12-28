@@ -9,7 +9,7 @@ hashChat connects to a business's own WhatsApp Business number through
 the WhatsApp Business API, so several people can work the same number
 at once — something the standard WhatsApp Business app does not allow.
 
-Last updated: 19 December 2026.
+Last updated: 28 December 2026.
 
 ## What it does
 
@@ -108,10 +108,11 @@ time.
 - WhatsApp Business API vs the Business app — where the free app stops
   working and what switching costs:
   https://hashchat.uk/whatsapp-business-api-vs-business-app
-- WhatsApp green tick in Pakistan — what the verified badge is, the two
-  routes to it (free notability-based, and the paid Meta Verified
-  subscription), why no provider can guarantee one, and why it is blue
-  rather than green since 2024:
+- WhatsApp green tick in Pakistan — what the verified badge is, Meta's
+  conditions for requesting it (30 days on the API, verified business,
+  approved display name, following the messaging policy), why a Meta
+  Verified subscription doesn't guarantee one, and why no provider can
+  sell it:
   https://hashchat.uk/whatsapp-green-tick-verification-pakistan
 - How to send a WhatsApp broadcast in Pakistan — why broadcasts in the
   free app only reach people who saved your number, how template
@@ -149,7 +150,32 @@ time.
   threatening wording, commerce policy, length, duplicates), where the
   reason is shown, and appealing (decided within 24 hours):
   https://hashchat.uk/whatsapp-template-rejected
+- WhatsApp's 24-hour customer service window — when it opens and closes,
+  what can be sent inside and outside it, and what each costs:
+  https://hashchat.uk/whatsapp-24-hour-customer-service-window
+- WhatsApp message template examples — ten templates in English and Urdu
+  for orders, delivery, payments, appointments and offers:
+  https://hashchat.uk/whatsapp-message-template-examples
+- WhatsApp template categories — marketing, utility and authentication,
+  how Meta decides, and what a wrong category costs:
+  https://hashchat.uk/whatsapp-template-categories
+- WhatsApp opt-in rules — whose permission a business needs before it
+  writes first, what the wording must say, and how to handle opt-outs:
+  https://hashchat.uk/whatsapp-opt-in-rules
 - All guides: https://hashchat.uk/guides
+
+## Free tools
+
+No account needed; they run in the browser.
+
+- WhatsApp link generator — a wa.me link and QR code with a ready
+  message: https://hashchat.uk/tools/whatsapp-link-generator
+- WhatsApp cost calculator — Meta's monthly charges in rupees for
+  marketing, utility and service messages:
+  https://hashchat.uk/tools/whatsapp-cost-calculator
+- WhatsApp template checker — checks a message template against Meta's
+  published formatting rules before it is submitted:
+  https://hashchat.uk/tools/whatsapp-template-checker
 
 ## Links
 

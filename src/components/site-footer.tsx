@@ -5,6 +5,7 @@ import { PlayBadge } from "@/components/play-badge";
 import { site } from "@/lib/content";
 import { guideSlugs, guides } from "@/lib/guides";
 import { localeMeta, t, type Locale } from "@/lib/i18n";
+import { tools, toolSlugs } from "@/lib/tools";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const c = t(locale).footer;
@@ -83,6 +84,21 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <Link href="/guides" className="mt-4 inline-block text-ink-muted hover:text-ink">
           {c.allGuides} &rarr;
         </Link>
+
+        <p className="mt-6 font-medium text-ink-muted">
+          <Link href="/tools" className="hover:text-ink">
+            {c.tools}
+          </Link>
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2" dir="ltr" lang="en">
+          {toolSlugs.map((slug) => (
+            <li key={slug}>
+              <Link href={`/tools/${slug}`} className="text-ink-faint hover:text-ink">
+                {tools[slug].label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-4 border-t border-line/60 px-5 pt-6 text-sm text-ink-faint sm:flex-row sm:items-center sm:justify-between">

@@ -290,8 +290,11 @@ export const metaLimits = {
   /** Reached by verifying the business (or by 2,000 delivered
    *  high-quality template messages over a moving 30 days). */
   verified: 2000,
-  /** Automatic from there, if quality holds and you use half your
-   *  current limit in 7 days. */
+  /** Automatic from there. Meta "may" raise it, "based in part on your
+   *  messaging quality and how much of your current limit you use", and
+   *  "requirements can vary by business portfolio" (page of 17 Dec 2026).
+   *  The older rule, half your limit in 7 days and a step within 6 hours, is
+   *  gone from the page; do not write it back. */
   ladder: [10000, 100000] as const,
   /** Phone numbers a portfolio may register. */
   numbersUnverified: 2,
@@ -302,3 +305,38 @@ export const metaLimits = {
   docsUrl:
     "https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits",
 } as const;
+
+// ------------------------------------------------------------
+// What Meta charges per delivered message to a Pakistani number.
+//
+// Meta's USD rate card, effective 1 October 2026 (read 21 Nov 2026, page
+// checked again 28 Dec 2026). Its notice for 1 January 2027 lowers India and
+// Indonesia and raises Colombia; Pakistan is not in it. Rates can change only
+// on 1 January, April, July and October, so look again each quarter:
+// https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing
+//
+// PKR is not one of Meta's billing currencies, so the rupee figures are these
+// times an exchange rate. The guides print them at `pkrPerUsd`; the cost
+// calculator lets the reader type today's rate.
+// ------------------------------------------------------------
+export const metaRates = {
+  usd: {
+    marketing: 0.0473,
+    utility: 0.015,
+    authentication: 0.015,
+    service: 0.015,
+  },
+  pkrPerUsd: 279,
+  /** Service messages (replies) free each month, per phone number. */
+  freeServicePerNumber: 1000,
+  effective: "2026-10-01",
+  /** Utility volume discount in Pakistan starts above this many a month. */
+  utilityListRateUpTo: 150000,
+} as const;
+
+export type MetaCategory = keyof typeof metaRates.usd;
+
+/** One message of this category in rupees, rounded to a paisa. Rounds a half up:
+ *  0.015 x 279 is 4.185, which toFixed alone turns into 4.18, not 4.19. */
+export const ratePkr = (category: MetaCategory, pkrPerUsd: number = metaRates.pkrPerUsd) =>
+  Math.round(metaRates.usd[category] * pkrPerUsd * 100 + 1e-6) / 100;

@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { legal, site } from "@/lib/content";
 import { guideSlugs, guides, LANDING_UPDATED } from "@/lib/guides";
 import { hrefLangs } from "@/lib/i18n";
+import { tools, toolSlugs } from "@/lib/tools";
 
 /**
  * Served at /sitemap.xml.
@@ -50,6 +51,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    {
+      url: `${site.url}/tools`,
+      lastModified: new Date(
+        toolSlugs.map((s) => tools[s].updated).sort().at(-1) ?? LANDING_UPDATED,
+      ),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...toolSlugs.map((slug) => ({
+      url: `${site.url}/tools/${slug}`,
+      lastModified: new Date(tools[slug].updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     // Every guide on one page, and who we are / how to reach us
     // (added 19 Dec 2026).
     {
@@ -62,13 +77,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${site.url}/about`,
-      lastModified: new Date("2026-12-19"),
+      lastModified: new Date("2026-12-28"),
       changeFrequency: "yearly",
       priority: 0.5,
     },
     {
       url: `${site.url}/contact`,
-      lastModified: new Date("2026-12-19"),
+      lastModified: new Date("2026-12-28"),
       changeFrequency: "yearly",
       priority: 0.5,
     },

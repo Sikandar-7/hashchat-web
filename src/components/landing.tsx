@@ -5,6 +5,7 @@ import { Features } from "@/components/features";
 import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { KeepApp } from "@/components/keep-app";
+import { Library } from "@/components/library";
 import { Pricing } from "@/components/pricing";
 import { SetupVideos } from "@/components/setup-videos";
 import { SiteFooter } from "@/components/site-footer";
@@ -54,6 +55,7 @@ export function Landing({ locale }: { locale: Locale }) {
             the thing up — leading with it would answer a doubt the
             reader has not had yet. */}
         <Verification locale={locale} />
+        <Library locale={locale} />
         <Faq locale={locale} />
         <Cta locale={locale} />
       </main>

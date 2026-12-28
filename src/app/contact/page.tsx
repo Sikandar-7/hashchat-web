@@ -13,7 +13,7 @@ import { legal, legalAddressLine, site, waLink } from "@/lib/content";
  * number every CTA uses. City only; the registered street address is given
  * on request, as /privacy says (owner's decision, 14 Oct 2026). No promised
  * reply times or office hours: nothing in content.ts backs one.
- * Added 19 Dec 2026.
+ * Added 19 Dec 2026; reporting a mistake and what we can't do, 28 Dec 2026.
  */
 
 const PAGE_URL = `${site.url}/contact`;
@@ -117,6 +117,65 @@ export default function ContactPage() {
         </div>
 
         <div className="prose-invert mt-14 space-y-10">
+          <section>
+            <h2 className="font-display text-2xl font-bold">
+              Found a mistake in a guide?
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              Thank you, this helps everyone who reads it next. Please send:
+            </p>
+            <ul className="mt-4 list-disc space-y-2 ps-5 leading-relaxed text-ink-muted marker:text-ink-faint">
+              <li>the address of the page,</li>
+              <li>the sentence that is wrong or out of date,</li>
+              <li>a link to Meta&rsquo;s or WhatsApp&rsquo;s page, if you have one.</li>
+            </ul>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              You can also suggest a question you would like us to answer. Many
+              of the{" "}
+              <Link href="/guides" className="text-ink underline underline-offset-4">
+                guides
+              </Link>{" "}
+              answer one.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-2xl font-bold">
+              What we can&rsquo;t do for you
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              These decisions belong to Meta, and writing to us won&rsquo;t change them.
+              The guides explain what you can do yourself:
+            </p>
+            <ul className="mt-4 list-disc space-y-2 ps-5 leading-relaxed text-ink-muted marker:text-ink-faint">
+              <li>
+                Unban a number.{" "}
+                <Link href="/whatsapp-number-banned" className="text-ink underline underline-offset-4">
+                  How to appeal
+                </Link>
+              </li>
+              <li>
+                Give or guarantee a green tick.{" "}
+                <Link
+                  href="/whatsapp-green-tick-verification-pakistan"
+                  className="text-ink underline underline-offset-4"
+                >
+                  What Meta asks for
+                </Link>
+              </li>
+              <li>
+                Approve a message template.{" "}
+                <Link href="/whatsapp-template-rejected" className="text-ink underline underline-offset-4">
+                  Why templates are rejected
+                </Link>
+              </li>
+              <li>
+                Recover a personal WhatsApp account. We are not WhatsApp; use the
+                help inside the app.
+              </li>
+            </ul>
+          </section>
+
           <section>
             <h2 className="font-display text-2xl font-bold">Already a customer?</h2>
             <p className="mt-4 leading-relaxed text-ink-muted">

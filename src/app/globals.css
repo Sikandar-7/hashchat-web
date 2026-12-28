@@ -125,3 +125,9 @@ body {
   font-family: var(--font-sans);
   line-height: 1.5;
 }
+
+/* English titles inside the Urdu page (the guide and tool cards). */
+.font-urdu [dir="ltr"] .font-display {
+  font-family: var(--font-display);
+  line-height: 1.4;
+}

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ToolCard } from "@/components/guide-parts";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { founder, site } from "@/lib/content";
-import { guideSlugs, guides } from "@/lib/guides";
+import { guideSlugs, guides, guideTopics, type GuideTopic } from "@/lib/guides";
+import { toolSlugs } from "@/lib/tools";
 
 /**
  * /guides — every guide on one page.
@@ -31,6 +33,8 @@ export const metadata: Metadata = {
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
 };
+
+const topics = Object.keys(guideTopics) as GuideTopic[];
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -93,38 +97,80 @@ export default function GuidesPage() {
           when its facts change.
         </p>
 
-        <ul className="mt-12 space-y-4">
-          {guideSlugs.map((slug) => {
-            const g = guides[slug];
-            return (
-              <li key={slug}>
-                <Link
-                  href={`/${slug}`}
-                  className="block rounded-2xl border border-line bg-surface/60 p-6 transition hover:border-brand-sky"
-                >
-                  <p className="font-display text-xl font-bold text-ink">{g.label}</p>
-                  <p className="mt-2 leading-relaxed text-ink-muted">{g.summary}</p>
-                  <p className="mt-3 text-sm text-ink-faint">
-                    {g.updated !== g.published
-                      ? `Updated ${fmt(g.updated)}`
-                      : `Published ${fmt(g.published)}`}
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <nav aria-label="Topics" className="mt-8 flex flex-wrap gap-2 text-sm">
+          {topics.map((topic) => (
+            <a
+              key={topic}
+              href={`#${topic}`}
+              className="rounded-full border border-line bg-surface-2 px-4 py-2 text-ink-muted transition hover:border-brand-sky hover:text-ink"
+            >
+              {guideTopics[topic].title}
+            </a>
+          ))}
+          <a
+            href="#tools"
+            className="rounded-full border border-line bg-surface-2 px-4 py-2 text-ink-muted transition hover:border-brand-sky hover:text-ink"
+          >
+            Free tools
+          </a>
+        </nav>
+
+        {topics.map((topic) => (
+          <section key={topic} id={topic} className="mt-14 scroll-mt-24">
+            <h2 className="font-display text-2xl font-bold">{guideTopics[topic].title}</h2>
+            <p className="mt-2 leading-relaxed text-ink-muted">{guideTopics[topic].lead}</p>
+            <ul className="mt-6 space-y-4">
+              {guideSlugs
+                .filter((slug) => guides[slug].topic === topic)
+                .map((slug) => {
+                  const g = guides[slug];
+                  return (
+                    <li key={slug}>
+                      <Link
+                        href={`/${slug}`}
+                        className="block rounded-2xl border border-line bg-surface/60 p-6 transition hover:border-brand-sky"
+                      >
+                        <h3 className="font-display text-xl font-bold text-ink">{g.label}</h3>
+                        <p className="mt-2 leading-relaxed text-ink-muted">{g.summary}</p>
+                        <p className="mt-3 text-sm text-ink-faint">
+                          {g.updated !== g.published
+                            ? `Checked ${fmt(g.updated)}`
+                            : `Published ${fmt(g.published)}`}
+                          , {g.minutes} min read
+                        </p>
+                      </Link>
+                    </li>
+                  );
+                })}
+            </ul>
+          </section>
+        ))}
+
+        <section id="tools" className="mt-14 scroll-mt-24">
+          <h2 className="font-display text-2xl font-bold">Free tools</h2>
+          <p className="mt-2 leading-relaxed text-ink-muted">
+            They work in your browser. No account, nothing saved.
+          </p>
+          <div className="mt-6 space-y-4">
+            {toolSlugs.map((slug) => (
+              <ToolCard key={slug} slug={slug} />
+            ))}
+          </div>
+        </section>
 
         <section className="mt-16 rounded-2xl border border-line bg-surface/60 p-7">
           <h2 className="font-display text-xl font-bold">Who writes these</h2>
           <p className="mt-3 leading-relaxed text-ink-muted">
-            The guides are written by {founder.name}, who builds hashChat, and
-            checked against Meta&rsquo;s current rules before they go up. Found
-            something out of date?{" "}
+            {founder.name}, who builds hashChat. Every fact is checked against
+            Meta&rsquo;s own pages, which are linked at the end of each guide.{" "}
+            <Link href="/about#author" className="text-ink underline underline-offset-4">
+              How we write and correct them
+            </Link>
+            . Found something out of date?{" "}
             <Link href="/contact" className="text-ink underline underline-offset-4">
               Tell us
-            </Link>{" "}
-            and we will fix it.
+            </Link>
+            .
           </p>
         </section>
       </main>

@@ -13,7 +13,8 @@ import { founder, legal, legalAddressLine, site } from "@/lib/content";
  * as SECP registers it, the city (street on request only — see `legal`),
  * where the servers are. No invented history, team size or customer
  * numbers: if a claim is not in content.ts, it does not belong here.
- * Added 19 Dec 2026 (AdSense and readers both look for an About page).
+ * Added 19 Dec 2026; who writes the guides, corrections and funding added 28
+ * Dec 2026. The guides' bylines link to #author.
  */
 
 const PAGE_URL = `${site.url}/about`;
@@ -56,6 +57,15 @@ export default function AboutPage() {
         about: { "@id": `${site.url}/#organization` },
       },
       {
+        // The author the guides point at; same @id as on the home page.
+        "@id": `${site.url}/#person`,
+        "@type": "Person",
+        name: founder.name,
+        jobTitle: founder.jobTitle,
+        url: founder.url,
+        sameAs: founder.sameAs,
+      },
+      {
         "@type": "BreadcrumbList",
         "@id": `${PAGE_URL}/#breadcrumb`,
         itemListElement: [
@@ -90,8 +100,8 @@ export default function AboutPage() {
           hashChat is a WhatsApp CRM and team inbox for businesses in Pakistan.
           It puts a business&rsquo;s WhatsApp number on Meta&rsquo;s official
           WhatsApp Business API, so a whole team can answer customers from one
-          number, keep contacts and chats in one place, and send broadcasts
-          that WhatsApp actually delivers.
+          number, keep contacts and chats in one place, and send broadcasts with
+          approved templates.
         </p>
 
         <div className="prose-invert mt-12 space-y-12">
@@ -137,18 +147,88 @@ export default function AboutPage() {
             </dl>
           </section>
 
-          <section>
-            <h2 className="font-display text-2xl font-bold">Our guides</h2>
+          <section id="author" className="scroll-mt-24">
+            <h2 className="font-display text-2xl font-bold">
+              Who writes the guides, and how
+            </h2>
             <p className="mt-4 leading-relaxed text-ink-muted">
-              A lot of what is said about WhatsApp for business in Pakistan is
-              wrong — &ldquo;anti-ban&rdquo; tools, green ticks for sale, prices
-              that leave out Meta&rsquo;s own charges. Our{" "}
+              {founder.name} writes the{" "}
               <Link href="/guides" className="text-ink underline underline-offset-4">
                 guides
               </Link>{" "}
-              answer those questions from Meta&rsquo;s and WhatsApp&rsquo;s own
-              documentation, show the date each was last checked, and are
-              corrected when the rules change.
+              and built the{" "}
+              <Link href="/tools" className="text-ink underline underline-offset-4">
+                free tools
+              </Link>
+              . Building hashChat means working with the WhatsApp Business API
+              itself: message templates, the 24-hour window, Meta&rsquo;s error
+              codes and its bills. The guides come out of that work and the
+              questions around it.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              This is how a guide is made:
+            </p>
+            <ul className="mt-4 list-disc space-y-3 ps-5 leading-relaxed text-ink-muted marker:text-ink-faint">
+              <li>
+                Every rule, limit and price comes from Meta&rsquo;s or
+                WhatsApp&rsquo;s own pages. The links are at the end of each guide, so
+                you can check them.
+              </li>
+              <li>
+                Each guide shows the date its facts were last checked. When Meta
+                changes a rule, we change the guide and the date.
+              </li>
+              <li>
+                Where Meta doesn&rsquo;t say something, we say that it doesn&rsquo;t. Where a
+                sentence is our opinion or advice, it reads as advice.
+              </li>
+              <li>
+                We don&rsquo;t promise what nobody can: a number that is never banned, a
+                guaranteed green tick, a template that is sure to pass.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="font-display text-2xl font-bold">
+              Mistakes and corrections
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              WhatsApp&rsquo;s rules change several times a year and we can miss one.
+              If you spot something wrong,{" "}
+              <Link href="/contact" className="text-ink underline underline-offset-4">
+                tell us
+              </Link>
+              . We check it against the source, correct the page and change its
+              date. A larger correction is explained in the text: our{" "}
+              <Link
+                href="/whatsapp-green-tick-verification-pakistan"
+                className="text-ink underline underline-offset-4"
+              >
+                green tick guide
+              </Link>
+              , for example, says what earlier versions got wrong.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-display text-2xl font-bold">
+              How this site is paid for
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              hashChat earns its money from subscriptions. The guides and tools are
+              free, and they mention hashChat where it is relevant, so read those
+              parts knowing that we sell it. Where the free WhatsApp Business app
+              is enough for you, the guides say so.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-muted">
+              Some pages may also show advertisements served by Google. Advertisers
+              don&rsquo;t choose what we write about and don&rsquo;t see it beforehand. What the
+              ads mean for your data is in our{" "}
+              <Link href="/privacy" className="text-ink underline underline-offset-4">
+                privacy policy
+              </Link>
+              .
             </p>
           </section>
 

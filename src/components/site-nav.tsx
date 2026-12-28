@@ -19,14 +19,28 @@ export function SiteNav({ locale }: { locale: Locale }) {
     { href: at("#features"), label: c.features },
     { href: at("#how"), label: c.how },
     { href: at("#pricing"), label: c.pricing },
-    { href: at("#verification"), label: c.verify },
+    // Until 28 Dec 2026 the menu only held sections of the landing page,
+    // so nothing at the top of any page said the guides existed.
+    { href: "/guides", label: c.guides },
+    { href: "/tools", label: c.tools },
     { href: at("#faq"), label: c.faq },
   ];
+  const item = (l: (typeof links)[number], className: string) =>
+    l.href.includes("#") ? (
+      <a href={l.href} className={className}>
+        {l.label}
+      </a>
+    ) : (
+      <Link href={l.href} className={className}>
+        {l.label}
+      </Link>
+    );
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-line/60 bg-bg/80 backdrop-blur-xl">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-5"
       >
         <Link
           href={home}
@@ -46,18 +60,10 @@ export function SiteNav({ locale }: { locale: Locale }) {
           </span>
         </Link>
 
-        {/* Section links are supporting navigation, not the point of the
-            page — hidden on mobile, where the CTA is what matters and
-            the whole page is one scroll anyway. */}
         <ul className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-sm text-ink-muted transition-colors hover:text-ink"
-              >
-                {l.label}
-              </a>
+              {item(l, "text-sm text-ink-muted transition-colors hover:text-ink")}
             </li>
           ))}
         </ul>
@@ -72,12 +78,28 @@ export function SiteNav({ locale }: { locale: Locale }) {
           </a>
           <a
             href={`${site.appUrl}/signup`}
-            className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90"
+            className="whitespace-nowrap rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-bg sm:px-4 transition-opacity hover:opacity-90"
           >
             {c.getStarted}
           </a>
         </div>
       </nav>
     </header>
+    {/* The same links on a phone or tablet. A strip that scrolls away with
+        the page, outside the sticky bar, so it costs no reading room; and
+        plain links, so there is no menu to find and open. */}
+    <nav aria-label={c.more} className="border-b border-line/60 lg:hidden">
+      <ul className="mx-auto flex max-w-6xl gap-x-1 overflow-x-auto px-3 [scrollbar-width:none]">
+        {links.map((l) => (
+          <li key={l.href} className="shrink-0">
+            {item(
+              l,
+              "flex min-h-11 items-center px-2 text-sm text-ink-muted transition-colors hover:text-ink",
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    </>
   );
 }

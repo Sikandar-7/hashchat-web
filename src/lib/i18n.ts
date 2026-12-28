@@ -122,7 +122,10 @@ interface Copy {
     features: string;
     how: string;
     pricing: string;
-    verify: string;
+    guides: string;
+    tools: string;
+    /** Names the phone's strip of the same links, for screen readers. */
+    more: string;
     faq: string;
     signIn: string;
     getStarted: string;
@@ -223,6 +226,14 @@ interface Copy {
     /** Link to the English guide /whatsapp-business-api-pakistan. */
     guideLink: string;
   };
+  library: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    toolsLabel: string;
+    guidesLabel: string;
+    all: string;
+  };
   videos: {
     eyebrow: string;
     title: string;
@@ -280,6 +291,7 @@ interface Copy {
     about: string;
     contact: string;
     allGuides: string;
+    tools: string;
     productOfBefore: string;
     productOfAfter: string;
     legalBefore: string;
@@ -301,7 +313,9 @@ const roman: Copy = {
     features: "Features",
     how: "Kaise chalta hai",
     pricing: "Pricing",
-    verify: "Verification",
+    guides: "Guides",
+    tools: "Free tools",
+    more: "Website ke hissay",
     faq: "FAQ",
     signIn: "Sign in",
     getStarted: "Shuru karein",
@@ -367,8 +381,8 @@ const roman: Copy = {
     bTag: "Meta ke haath mein",
     routesTitle: "Badge ke sirf do raaste hain",
     routes: [
-      "Notability — asli news coverage jo aapke business ke bare mein ho. Paid ya sponsored articles nahi ginte.",
-      "Meta Verified — paid subscription jis mein notability nahi chahiye, magar yeh har mulk mein available nahi. Apne Business Manager mein khud dekhein ke aap ko offer ho raha hai ya nahi.",
+      "Official Business Account — muft darkhwast. Number API par kam az kam 30 din se ho, business verified ho aur display name approved ho. Faisla phir bhi Meta ka hai; inkaar ho to 30 din baad dobara darkhwast.",
+      "Meta Verified — mahana paid subscription. Meta khud likhta hai ke subscribe karne se badge pakka nahi hota. Aap ko offer ho raha hai ya nahi, yeh apne Meta account mein dekhein.",
     ],
     limitsTitle: "Verification se asal mein kya milta hai",
     limitsLead:
@@ -377,7 +391,7 @@ const roman: Copy = {
     limitsWithLabel: "Business Verification ke baad",
     limitsUnit: "alag log / 24 ghante",
     limitsLadder:
-      "Is ke baad khud barhta jata hai — 10,000, phir 100,000, phir unlimited. Shart: templates ki quality achi rahe aur pichle 7 din mein aap apni maujooda limit ka kam az kam aadha istemaal kar rahe hon. Barhne mein 6 ghante lagte hain.",
+      "Is ke baad Meta khud barha sakta hai — 10,000, phir 100,000, phir unlimited. Woh messages ki quality aur yeh dekhta hai ke aap maujooda limit kitni istemaal karte hain. Aap ke account ki shart WhatsApp Manager ke “Messaging limits” tab mein likhi hoti hai.",
     limitsNote:
       "Ahem: yeh MESSAGES ki nahi, ALAG LOGON ki ginti hai — aur sirf wo jo 24-ghante wali service window ke BAHAR jate hain, yani broadcast aur template. Customer ke apne message ka jawab is mein ginta hi nahi.",
     limitsExtras: [
@@ -485,6 +499,14 @@ const roman: Copy = {
       },
     },
   },
+  library: {
+    eyebrow: "Guides aur free tools",
+    title: "Pehle samjhein, phir faisla karein",
+    lead: "WhatsApp API ke kharche, limits aur templates ki guides, Meta ke apne qaidon se likhi hui. Aur teen tools jin ke liye account bhi nahi chahiye. Dono English mein hain.",
+    toolsLabel: "Free tools",
+    guidesLabel: "Sab se zyada kaam ki guides",
+    all: "Saari guides dekhein",
+  },
   videos: {
     eyebrow: "Video guide",
     title: "Dekhiye, WhatsApp kaise jurta hai",
@@ -584,7 +606,7 @@ const roman: Copy = {
       },
       {
         q: "Kya mujhe green tick mil jayega?",
-        a: "Badge Meta apni marzi se deta hai — koi provider, reseller ya agency us faisle mein shamil nahi hoti, is liye koi bhi (hum bhi nahi) is ka waada nahi kar sakta. Do raaste hain: notability (aapke business par asli news coverage; paid ya sponsored articles nahi ginte) aur Meta Verified (paid subscription, notability ke baghair, magar har mulk mein available nahi). Do baatein aur: badge 2024 se green nahi, neela hai; aur API chalane ke liye is ki zaroorat bilkul nahi. Jis cheez par aap ka apna ikhtiyar hai woh Business Verification aur approved display name hai — aur usi mein hum aap ke saath hote hain.",
+        a: "Badge Meta apni marzi se deta hai — koi provider, reseller ya agency us faisle mein shamil nahi hoti, is liye koi bhi (hum bhi nahi) is ka waada nahi kar sakta. Do raaste hain: Official Business Account ki muft darkhwast (number API par 30 din se ho, business verified, display name approved) aur Meta Verified (paid subscription, jis se badge pakka nahi hota). Do baatein aur: badge 2024 se green nahi, neela hai; aur API chalane ke liye is ki zaroorat bilkul nahi. Jis cheez par aap ka apna ikhtiyar hai woh Business Verification aur approved display name hai — aur usi mein hum aap ke saath hote hain.",
       },
       {
         q: "Kya aap Meta ke message charges par apna markup lagate hain?",
@@ -632,6 +654,7 @@ const roman: Copy = {
     about: "Hamare baare mein",
     contact: "Rabta",
     allGuides: "Saare guides",
+    tools: "Free tools",
     productOfBefore: "Ek product ",
     productOfAfter: " ka",
     legalBefore: `${site.name} ko `,
@@ -653,7 +676,9 @@ const en: Copy = {
     features: "Features",
     how: "How it works",
     pricing: "Pricing",
-    verify: "Verification",
+    guides: "Guides",
+    tools: "Free tools",
+    more: "Site sections",
     faq: "FAQ",
     signIn: "Sign in",
     getStarted: "Get started",
@@ -718,8 +743,8 @@ const en: Copy = {
     bTag: "Meta's decision",
     routesTitle: "There are only two routes to the badge",
     routes: [
-      "Notability — genuine news coverage about your business. Paid or sponsored placements do not count.",
-      "Meta Verified — a paid subscription that skips the notability test, but is not switched on in every country. Check your own Business Manager to see whether it is offered to you.",
+      "Official Business Account — a free request. The number has to be on the API for at least 30 days, the business verified and the display name approved. Meta still decides; if it says no, you can ask again after 30 days.",
+      "Meta Verified — a paid monthly subscription. Meta says itself that subscribing doesn't guarantee a badge. Your own Meta account shows whether it is offered to you.",
     ],
     limitsTitle: "What verification actually buys you",
     limitsLead:
@@ -728,7 +753,7 @@ const en: Copy = {
     limitsWithLabel: "After Business Verification",
     limitsUnit: "unique people / 24 hours",
     limitsLadder:
-      "After that it climbs on its own — 10,000, then 100,000, then unlimited. The conditions: template quality stays high, and you used at least half your current limit in the last 7 days. Each step lands within 6 hours.",
+      "After that Meta may raise it by itself: 10,000, then 100,000, then unlimited. It looks at the quality of your messages and how much of your current limit you use. What your own account needs is shown in the Messaging limits tab in WhatsApp Manager.",
     limitsNote:
       "Important: this counts PEOPLE, not messages — and only the ones you reach OUTSIDE the 24-hour customer service window, meaning broadcasts and templates. Replying to a customer's own message does not count against it at all.",
     limitsExtras: [
@@ -836,6 +861,14 @@ const en: Copy = {
       },
     },
   },
+  library: {
+    eyebrow: "Guides and free tools",
+    title: "Understand it before you pay anyone",
+    lead: "Guides to WhatsApp API costs, limits and templates, written from Meta's own rules. And three tools that don't even need an account.",
+    toolsLabel: "Free tools",
+    guidesLabel: "Good places to start",
+    all: "See all guides",
+  },
   videos: {
     eyebrow: "Video guide",
     title: "Watch WhatsApp get connected",
@@ -935,7 +968,7 @@ const en: Copy = {
       },
       {
         q: "Will I get the green tick?",
-        a: "The badge is granted by Meta at its own discretion — no provider, reseller or agency is part of that decision, so nobody (us included) can promise it. There are two routes: notability (genuine news coverage about your business; paid or sponsored articles do not count) and Meta Verified (a paid subscription that skips notability, but is not available in every country). Two more things worth knowing: the badge has not been green since 2024, it is blue; and you do not need it to use the API. What you can actually control is Business Verification and an approved display name — and that is the part we help with.",
+        a: "The badge is granted by Meta at its own discretion — no provider, reseller or agency is part of that decision, so nobody (us included) can promise it. There are two routes: a free request for an Official Business Account (30 days on the API, a verified business, an approved display name) and Meta Verified (a paid subscription, which does not guarantee a badge). Two more things worth knowing: the badge has not been green since 2024, it is blue; and you do not need it to use the API. What you can actually control is Business Verification and an approved display name — and that is the part we help with.",
       },
       {
         q: "Do you add a markup to Meta's message charges?",
@@ -983,6 +1016,7 @@ const en: Copy = {
     about: "About",
     contact: "Contact",
     allGuides: "All guides",
+    tools: "Free tools",
     productOfBefore: "A product of ",
     productOfAfter: "",
     legalBefore: `${site.name} is operated by `,
@@ -1004,7 +1038,9 @@ const ur: Copy = {
     features: "خصوصیات",
     how: "کیسے چلتا ہے",
     pricing: "قیمت",
-    verify: "تصدیق",
+    guides: "رہنمائی",
+    tools: "مفت ٹولز",
+    more: "سائٹ کے حصے",
     faq: "سوالات",
     signIn: "سائن اِن",
     getStarted: "شروع کریں",
@@ -1069,8 +1105,8 @@ const ur: Copy = {
     bTag: "میٹا کے اختیار میں",
     routesTitle: "بیج کے صرف دو راستے ہیں",
     routes: [
-      "نوٹیبلٹی — آپ کے کاروبار کے بارے میں اصل خبری کوریج۔ پیڈ یا سپانسرڈ مضامین شمار نہیں ہوتے۔",
-      "میٹا ویریفائیڈ — ادائیگی والی سبسکرپشن جس میں نوٹیبلٹی کی شرط نہیں، مگر یہ ہر ملک میں دستیاب نہیں۔ اپنے بزنس مینیجر میں خود دیکھیں کہ آپ کو پیشکش ہو رہی ہے یا نہیں۔",
+      "آفیشل بزنس اکاؤنٹ — مفت درخواست۔ نمبر API پر کم از کم 30 دن سے ہو، بزنس تصدیق شدہ ہو اور ڈسپلے نیم منظور ہو۔ فیصلہ پھر بھی میٹا کا ہے؛ انکار ہو تو 30 دن بعد دوبارہ درخواست۔",
+      "میٹا ویریفائیڈ — ماہانہ ادائیگی والی سبسکرپشن۔ میٹا خود لکھتا ہے کہ سبسکرائب کرنے سے بیج یقینی نہیں ہوتا۔ آپ کو پیشکش ہو رہی ہے یا نہیں، یہ اپنے میٹا اکاؤنٹ میں دیکھیں۔",
     ],
     limitsTitle: "تصدیق سے اصل میں کیا ملتا ہے",
     limitsLead:
@@ -1079,7 +1115,7 @@ const ur: Copy = {
     limitsWithLabel: "بزنس ویریفکیشن کے بعد",
     limitsUnit: "الگ لوگ / 24 گھنٹے",
     limitsLadder:
-      "اس کے بعد خود بڑھتا جاتا ہے — 10,000، پھر 100,000، پھر لامحدود۔ شرط: ٹیمپلیٹس کی کوالٹی اچھی رہے اور پچھلے 7 دن میں آپ اپنی موجودہ لِمٹ کا کم از کم آدھا استعمال کر رہے ہوں۔ بڑھنے میں 6 گھنٹے لگتے ہیں۔",
+      "اس کے بعد میٹا خود بڑھا سکتا ہے: 10,000، پھر 100,000، پھر لامحدود۔ وہ پیغامات کی کوالٹی اور یہ دیکھتا ہے کہ آپ موجودہ لِمٹ کتنی استعمال کرتے ہیں۔ آپ کے اکاؤنٹ کی شرط واٹس ایپ مینیجر کے ”Messaging limits“ ٹیب میں لکھی ہوتی ہے۔",
     limitsNote:
       "اہم: یہ پیغامات کی نہیں، الگ لوگوں کی گنتی ہے — اور صرف وہ جو 24 گھنٹے والی سروس وِنڈو کے باہر جاتے ہیں، یعنی براڈکاسٹ اور ٹیمپلیٹ۔ کسٹمر کے اپنے پیغام کا جواب اس میں گنتا ہی نہیں۔",
     limitsExtras: [
@@ -1187,6 +1223,14 @@ const ur: Copy = {
       },
     },
   },
+  library: {
+    eyebrow: "رہنمائی اور مفت ٹولز",
+    title: "پہلے سمجھیں، پھر فیصلہ کریں",
+    lead: "واٹس ایپ API کے اخراجات، لِمٹس اور ٹیمپلیٹس پر گائیڈز، میٹا کے اپنے قواعد کے مطابق لکھی ہوئی۔ اور تین ٹولز جن کے لیے اکاؤنٹ بھی نہیں چاہیے۔ یہ سب انگریزی میں ہیں۔",
+    toolsLabel: "مفت ٹولز",
+    guidesLabel: "یہاں سے شروع کریں",
+    all: "تمام گائیڈز دیکھیں",
+  },
   videos: {
     eyebrow: "ویڈیو گائیڈ",
     title: "دیکھیے، واٹس ایپ کیسے جڑتا ہے",
@@ -1286,7 +1330,7 @@ const ur: Copy = {
       },
       {
         q: "کیا مجھے گرین ٹک مل جائے گا؟",
-        a: "بیج میٹا اپنی مرضی سے دیتا ہے — کوئی فراہم کنندہ، ری سیلر یا ایجنسی اُس فیصلے میں شامل نہیں ہوتی، اس لیے کوئی بھی (ہم بھی نہیں) اِس کا وعدہ نہیں کر سکتا۔ دو راستے ہیں: نوٹیبلٹی (آپ کے کاروبار پر اصل خبری کوریج؛ پیڈ یا سپانسرڈ مضامین شمار نہیں ہوتے) اور میٹا ویریفائیڈ (ادائیگی والی سبسکرپشن، نوٹیبلٹی کے بغیر، مگر ہر ملک میں دستیاب نہیں)۔ دو باتیں اور: بیج 2024 سے سبز نہیں، نیلا ہے؛ اور API چلانے کے لیے اس کی ضرورت بالکل نہیں۔ جس چیز پر آپ کا اپنا اختیار ہے وہ بزنس ویریفکیشن اور منظور شدہ ڈسپلے نیم ہے — اور اسی میں ہم آپ کے ساتھ ہوتے ہیں۔",
+        a: "بیج میٹا اپنی مرضی سے دیتا ہے — کوئی فراہم کنندہ، ری سیلر یا ایجنسی اُس فیصلے میں شامل نہیں ہوتی، اس لیے کوئی بھی (ہم بھی نہیں) اِس کا وعدہ نہیں کر سکتا۔ دو راستے ہیں: آفیشل بزنس اکاؤنٹ کی مفت درخواست (نمبر API پر 30 دن سے ہو، بزنس تصدیق شدہ، ڈسپلے نیم منظور) اور میٹا ویریفائیڈ (ادائیگی والی سبسکرپشن، جس سے بیج یقینی نہیں ہوتا)۔ دو باتیں اور: بیج 2024 سے سبز نہیں، نیلا ہے؛ اور API چلانے کے لیے اس کی ضرورت بالکل نہیں۔ جس چیز پر آپ کا اپنا اختیار ہے وہ بزنس ویریفکیشن اور منظور شدہ ڈسپلے نیم ہے — اور اسی میں ہم آپ کے ساتھ ہوتے ہیں۔",
       },
       {
         q: "کیا آپ میٹا کے میسج چارجز پر اپنا مارک اپ لگاتے ہیں؟",
@@ -1334,6 +1378,7 @@ const ur: Copy = {
     about: "ہمارے بارے میں",
     contact: "رابطہ",
     allGuides: "تمام رہنمائی",
+    tools: "مفت ٹولز",
     productOfBefore: "ایک پروڈکٹ ",
     productOfAfter: " کا",
     legalBefore: `${site.name} کو `,
