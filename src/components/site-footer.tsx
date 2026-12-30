@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PlayBadge } from "@/components/play-badge";
 import { site } from "@/lib/content";
 import { guideSlugs, guides } from "@/lib/guides";
-import { localeMeta, t, type Locale } from "@/lib/i18n";
+import { localeMeta, pricingPath, t, type Locale } from "@/lib/i18n";
 import { tools, toolSlugs } from "@/lib/tools";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
@@ -36,9 +36,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <a href={at("#features")} className="text-ink-muted hover:text-ink">
             {c.features}
           </a>
-          <a href={at("#pricing")} className="text-ink-muted hover:text-ink">
+          <Link href={pricingPath(locale)} className="text-ink-muted hover:text-ink">
             {c.pricing}
-          </a>
+          </Link>
           <a href={at("#faq")} className="text-ink-muted hover:text-ink">
             {c.faq}
           </a>

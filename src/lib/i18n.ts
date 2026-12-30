@@ -29,7 +29,7 @@
  * TypeScript error rather than a blank card on a live page.
  */
 
-import { CURRENCY, SETUP_FEE, coexistence, site } from "./content";
+import { CURRENCY, SETUP_FEE, coexistence, plans, site } from "./content";
 
 export type Locale = "roman" | "en" | "ur";
 
@@ -241,6 +241,13 @@ interface Copy {
     items: Record<SetupVideoKey, { title: string; body: string }>;
   };
   pricing: {
+    /** The /pricing page's own title and description. */
+    pageTitle: string;
+    pageDescription: string;
+    /** The short pointer to that page on the landing page. */
+    stripTitle: string;
+    stripBody: string;
+    stripLink: string;
     eyebrow: string;
     title: string;
     lead: string;
@@ -523,6 +530,12 @@ const roman: Copy = {
     },
   },
   pricing: {
+    pageTitle: "hashChat ki pricing: plans rupay mein",
+    pageDescription:
+      "hashChat ke teeno plans ki mahana qeemat, ek baar ki setup fee, aur Meta messages ka alag se kitna leta hai.",
+    stripTitle: "hashChat ki qeemat",
+    stripBody: `Plans ${CURRENCY} ${plans[0].price.toLocaleString("en-PK")} mahana se shuru hote hain, setup fee sirf ek baar. Messages ka bill Meta seedha aap ko bhejta hai.`,
+    stripLink: "Plans aur qeematein dekhein",
     eyebrow: "Pricing",
     title: "Saaf pricing, koi chhupi hui baat nahi",
     lead: "Plan chunein, payment karein — usi din kaam shuru. Koi lamba contract nahi, jab chahein chhor dein.",
@@ -885,6 +898,12 @@ const en: Copy = {
     },
   },
   pricing: {
+    pageTitle: "hashChat pricing: monthly plans in rupees",
+    pageDescription:
+      "What hashChat costs each month on the Basic, Pro and Business plans, the one-time setup fee, and what Meta charges separately for messages.",
+    stripTitle: "What hashChat costs",
+    stripBody: `Plans start at ${CURRENCY} ${plans[0].price.toLocaleString("en-PK")} a month, plus a one-time setup fee. Meta bills you directly for messages.`,
+    stripLink: "See plans and prices",
     eyebrow: "Pricing",
     title: "Plain pricing, nothing hidden",
     lead: "Pick a plan, pay, and you're live the same day. No long contract — leave whenever you like.",
@@ -1247,6 +1266,12 @@ const ur: Copy = {
     },
   },
   pricing: {
+    pageTitle: "hashChat کی قیمت: ماہانہ پلانز روپے میں",
+    pageDescription:
+      "hashChat کے تینوں پلانز کی ماہانہ قیمت، ایک بار کی سیٹ اپ فیس، اور میٹا پیغامات کا الگ سے کتنا لیتا ہے۔",
+    stripTitle: "hashChat کی قیمت",
+    stripBody: `پلانز ${CURRENCY} ${plans[0].price.toLocaleString("en-PK")} ماہانہ سے شروع ہوتے ہیں، سیٹ اپ فیس صرف ایک بار۔ پیغامات کا بل میٹا سیدھا آپ کو بھیجتا ہے۔`,
+    stripLink: "پلانز اور قیمتیں دیکھیں",
     eyebrow: "قیمت",
     title: "صاف قیمت، کوئی چھپی ہوئی بات نہیں",
     lead: "پلان چنیں، ادائیگی کریں — اسی دن کام شروع۔ کوئی لمبا معاہدہ نہیں، جب چاہیں چھوڑ دیں۔",
@@ -1400,4 +1425,13 @@ export const t = (locale: Locale): Copy => copy[locale] ?? copy[DEFAULT_LOCALE];
 export const hrefLangs = Object.fromEntries([
   ...LOCALES.map((l) => [l.hreflang, new URL(l.href, site.url).toString()]),
   ["x-default", site.url],
+]) as Record<string, string>;
+
+/** The plans, on their own page in each language since 30 Dec 2026. */
+export const pricingPath = (code: Locale): string =>
+  `${localeMeta(code).href.replace(/\/$/, "")}/pricing`;
+
+export const pricingHrefLangs = Object.fromEntries([
+  ...LOCALES.map((l) => [l.hreflang, `${site.url}${pricingPath(l.code)}`]),
+  ["x-default", `${site.url}${pricingPath(DEFAULT_LOCALE)}`],
 ]) as Record<string, string>;

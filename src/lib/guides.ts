@@ -290,4 +290,4 @@ export const guides: Record<GuideSlug, Guide> = table;
 export const guideSlugs = Object.keys(table) as GuideSlug[];
 
 /** When the landing pages last changed (prices, Meta rates, limits, guides). */
-export const LANDING_UPDATED = "2026-12-28";
+export const LANDING_UPDATED = "2026-12-30";

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { legal, site } from "@/lib/content";
 import { guideSlugs, guides, LANDING_UPDATED } from "@/lib/guides";
-import { hrefLangs } from "@/lib/i18n";
+import { hrefLangs, LOCALES, pricingHrefLangs, pricingPath } from "@/lib/i18n";
 import { tools, toolSlugs } from "@/lib/tools";
 
 /**
@@ -64,6 +64,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(tools[slug].updated),
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    // The plans, one page per language (30 Dec 2026).
+    ...LOCALES.map((l) => ({
+      url: `${site.url}${pricingPath(l.code)}`,
+      lastModified: new Date(LANDING_UPDATED),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      alternates: { languages: pricingHrefLangs },
     })),
     // Every guide on one page, and who we are / how to reach us
     // (added 19 Dec 2026).

@@ -11,6 +11,7 @@ export function Section({
   lead,
   children,
   className = "",
+  heading: Heading = "h2",
 }: {
   id?: string;
   eyebrow?: string;
@@ -18,6 +19,8 @@ export function Section({
   lead?: string;
   children: ReactNode;
   className?: string;
+  /** "h1" where the section is the whole page (/pricing). */
+  heading?: "h1" | "h2";
 }) {
   return (
     <section
@@ -33,9 +36,9 @@ export function Section({
               {eyebrow}
             </p>
           ) : null}
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+          <Heading className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
             {title}
-          </h2>
+          </Heading>
           {lead ? (
             <p className="mt-4 text-pretty text-lg leading-relaxed text-ink-muted">
               {lead}

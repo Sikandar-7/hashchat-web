@@ -175,10 +175,10 @@ export default function TermsPage() {
             </p>
             <p className="mt-4 leading-relaxed text-ink-muted">
               What each plan includes is set out on the{" "}
-              <Link href="/#pricing" className="text-brand-sky hover:underline">
-                pricing section
-              </Link>{" "}
-              of the home page. We may add features, and we may retire ones
+              <Link href="/pricing" className="text-brand-sky hover:underline">
+                pricing page
+              </Link>
+              . We may add features, and we may retire ones
               almost nobody uses — if we retire something you rely on, we will
               tell you before it goes.
             </p>
@@ -329,8 +329,8 @@ export default function TermsPage() {
               A plan is payable in advance for each billing period, in{" "}
               {CURRENCY}. The Service is available once your payment for a plan
               has been verified. Current prices are on the{" "}
-              <Link href="/#pricing" className="text-brand-sky hover:underline">
-                pricing section
+              <Link href="/pricing" className="text-brand-sky hover:underline">
+                pricing page
               </Link>{" "}
               and that page is the authority — these terms deliberately do not
               repeat a number that could go stale.

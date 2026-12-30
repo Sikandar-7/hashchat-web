@@ -9,7 +9,7 @@ const fmt = new Intl.NumberFormat("en-PK");
 export function Pricing({ locale }: { locale: Locale }) {
   const c = t(locale).pricing;
   return (
-    <Section id="pricing" eyebrow={c.eyebrow} title={c.title} lead={c.lead}>
+    <Section heading="h1" className="border-t-0" eyebrow={c.eyebrow} title={c.title} lead={c.lead}>
       <div className="grid gap-5 lg:grid-cols-3">
         {plans.map((p) => (
           <div
@@ -26,9 +26,9 @@ export function Pricing({ locale }: { locale: Locale }) {
               </span>
             ) : null}
 
-            <h3 className="font-display text-xl font-bold" dir="ltr">
+            <h2 className="font-display text-xl font-bold" dir="ltr">
               {p.name}
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-ink-muted">
               {c.plans[p.slug].tagline}
             </p>
@@ -117,9 +117,9 @@ export function Pricing({ locale }: { locale: Locale }) {
         id="meta-charges"
         className="mx-auto mt-10 max-w-3xl scroll-mt-20 rounded-2xl border border-line bg-surface/60 p-6 sm:p-7"
       >
-        <h3 className="font-display text-base font-semibold">
+        <h2 className="font-display text-base font-semibold">
           {c.metaTitle}
-        </h3>
+        </h2>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">
           {c.metaBodyBefore}
           <strong className="text-ink">{c.metaBodyOwn}</strong>

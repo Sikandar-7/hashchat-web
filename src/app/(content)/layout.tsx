@@ -12,6 +12,7 @@ import { AdsenseSiteScript } from "@/components/adsense-site-script";
  *     answer 9727); its list has English and Urdu but not Roman Urdu;
  *   - /guides and /tools, which are lists of links ("navigation" screens in
  *     Google's publisher policies);
+ *   - /pricing (in each language), which is about our own plans;
  *   - about, contact, download, the legal pages and 404, which are there to be
  *     used, not read;
  *   - /ad-frame, the card the app frames.

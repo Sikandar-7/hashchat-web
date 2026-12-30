@@ -73,7 +73,7 @@ export function Figure({
 }
 
 /** Pictures of the hashChat app with made-up customers (public/guides). */
-const shots = {
+export const shots = {
   inbox: {
     src: "/guides/app-inbox.webp",
     alt: "A team inbox on a phone: a list of customer chats, each with its last message, unread count and status.",

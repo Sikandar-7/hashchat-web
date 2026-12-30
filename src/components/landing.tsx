@@ -6,7 +6,7 @@ import { Hero } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { KeepApp } from "@/components/keep-app";
 import { Library } from "@/components/library";
-import { Pricing } from "@/components/pricing";
+import { PricingStrip } from "@/components/pricing-strip";
 import { SetupVideos } from "@/components/setup-videos";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -38,8 +38,11 @@ export function Landing({ locale }: { locale: Locale }) {
       <SiteNav locale={locale} />
       <main>
         <Hero locale={locale} />
-        {/* Straight after the hero: it is the problem this market
-            actually searches for, so it earns the position. */}
+        {/* What a visitor can read or use without paying, first (30 Dec
+            2026). Until then the page was one long pitch and the guides
+            sat below it, near the end. */}
+        <Library locale={locale} />
+        {/* The problem this market actually searches for. */}
         <BanProblem locale={locale} />
         {/* Right behind it: the ban section makes the case against the
             app, and this answers the objection that raises — keeping
@@ -49,13 +52,9 @@ export function Landing({ locale }: { locale: Locale }) {
         <HowItWorks locale={locale} />
         {/* The connect step, shown rather than told. */}
         <SetupVideos locale={locale} />
-        <Pricing locale={locale} />
-        {/* Verification sits after pricing on purpose. It is the second
-            question people ask, but only once they are already weighing
-            the thing up — leading with it would answer a doubt the
-            reader has not had yet. */}
         <Verification locale={locale} />
-        <Library locale={locale} />
+        {/* One line and a link. The plans themselves are on /pricing. */}
+        <PricingStrip locale={locale} />
         <Faq locale={locale} />
         <Cta locale={locale} />
       </main>

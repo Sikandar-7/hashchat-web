@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Download, MessageCircle } from "lucide-react";
 
+import { shots } from "@/components/guide-parts";
 import { site, waLink } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
 
@@ -111,10 +112,9 @@ export function Hero({ locale }: { locale: Locale }) {
           </a>
         </div>
 
-        {/* Product surface. A framed panel rather than a floating
-            screenshot — a real screenshot goes here once the app has a
-            populated demo account to shoot; showing an empty inbox would
-            sell the product short. */}
+        {/* The app itself, with made-up customers (public/guides). Until
+            30 Dec 2026 this frame held only a faded logo, which read as a
+            page still being built. */}
         <div className="relative mx-auto mt-16 max-w-4xl">
           <div className="brand-gradient absolute -inset-px rounded-2xl opacity-40 blur-sm" />
           <div className="relative overflow-hidden rounded-2xl border border-line bg-surface">
@@ -126,14 +126,22 @@ export function Hero({ locale }: { locale: Locale }) {
                 app.hashchat.uk
               </span>
             </div>
-            <div className="flex aspect-[16/9] items-center justify-center">
-              <Image
-                src="/logo-192.png"
-                alt=""
-                width={96}
-                height={96}
-                className="size-24 opacity-25"
-              />
+            <div
+              dir="ltr"
+              className="grid aspect-[4/3] grid-cols-2 gap-4 overflow-hidden px-5 pt-5 sm:aspect-[16/9] sm:grid-cols-3 sm:gap-8 sm:px-10 sm:pt-8"
+            >
+              {(["inbox", "chat", "broadcast"] as const).map((name, i) => (
+                <Image
+                  key={name}
+                  src={shots[name].src}
+                  alt={shots[name].alt}
+                  width={540}
+                  height={1042}
+                  sizes="(min-width: 640px) 260px, 45vw"
+                  loading="eager"
+                  className={`h-auto w-full rounded-t-2xl sm:rounded-t-[2rem] ${i === 2 ? "hidden sm:block" : ""}`}
+                />
+              ))}
             </div>
           </div>
         </div>

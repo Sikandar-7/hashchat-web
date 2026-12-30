@@ -8,7 +8,7 @@ import {
   site,
 } from "@/lib/content";
 import { LANDING_UPDATED } from "@/lib/guides";
-import { localeMeta, t, type Locale } from "@/lib/i18n";
+import { localeMeta, pricingPath, t, type Locale } from "@/lib/i18n";
 
 /**
  * The Android app as its own entity, pointing at its Play listing. Shared
@@ -108,16 +108,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
     publisher: { "@id": `${site.url}/#organization` },
     description:
       "Shared WhatsApp inbox for teams, with contacts, sales pipelines, broadcasts, automations and AI replies.",
-    // One offer per plan, so a price range can be derived rather than
-    // guessed at.
-    offers: plans.map((p) => ({
-      "@type": "Offer",
-      name: p.name,
-      price: p.price,
-      priceCurrency: CURRENCY,
-      category: "subscription",
-      url: `${site.url}/#pricing`,
-    })),
+    // The offers are on /pricing, next to the prices they describe.
   };
 
   const faqPage = {
@@ -180,6 +171,50 @@ export function StructuredData({ locale }: { locale: Locale }) {
     <script
       type="application/ld+json"
       // Content is ours and static; there is no user input in this tree.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+    />
+  );
+}
+
+/** /pricing: the page, and one offer per plan so a price can be read, not guessed. */
+export function PricingStructuredData({ locale }: { locale: Locale }) {
+  const c = t(locale).pricing;
+  const url = `${site.url}${pricingPath(locale)}`;
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: c.pageTitle,
+        description: c.pageDescription,
+        inLanguage: localeMeta(locale).htmlLang,
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${site.url}/#software` },
+        dateModified: LANDING_UPDATED,
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${site.url}/#software`,
+        name: site.name,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web, Android",
+        url: site.url,
+        offers: plans.map((p) => ({
+          "@type": "Offer",
+          name: p.name,
+          price: p.price,
+          priceCurrency: CURRENCY,
+          category: "subscription",
+          url,
+        })),
+      },
+    ],
+  };
+  return (
+    <script
+      type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
     />
   );

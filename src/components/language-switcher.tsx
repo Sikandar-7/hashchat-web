@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Languages } from "lucide-react";
 
-import { LOCALES, type Locale } from "@/lib/i18n";
+import { LOCALES, pricingPath, type Locale } from "@/lib/i18n";
 
 /**
  * Three real links, not a dropdown.
@@ -19,9 +19,12 @@ import { LOCALES, type Locale } from "@/lib/i18n";
 export function LanguageSwitcher({
   locale,
   label,
+  onPricing = false,
 }: {
   locale: Locale;
   label: string;
+  /** On /pricing, switch to the same page in the other language. */
+  onPricing?: boolean;
 }) {
   return (
     <div className="flex items-center gap-1" aria-label={label}>
@@ -35,7 +38,7 @@ export function LanguageSwitcher({
           return (
             <li key={l.code}>
               <Link
-                href={l.href}
+                href={onPricing ? pricingPath(l.code) : l.href}
                 hrefLang={l.hreflang}
                 // On load these prefetched all three landing pages
                 // (~55 KB) for a switch most visitors never make.

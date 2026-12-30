@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { site } from "@/lib/content";
-import { localeMeta, t, type Locale } from "@/lib/i18n";
+import { localeMeta, pricingPath, t, type Locale } from "@/lib/i18n";
 import { LanguageSwitcher } from "./language-switcher";
 
-export function SiteNav({ locale }: { locale: Locale }) {
+export function SiteNav({ locale, onPricing = false }: { locale: Locale; onPricing?: boolean }) {
   const c = t(locale).nav;
   const home = localeMeta(locale).href;
   // Anchors point at the locale's own page, so a link from /ur scrolls
@@ -16,13 +16,14 @@ export function SiteNav({ locale }: { locale: Locale }) {
   // browser treats "/#features" as a same-page jump.
   const at = (hash: string) => `${home}${hash}`;
   const links = [
-    { href: at("#features"), label: c.features },
-    { href: at("#how"), label: c.how },
-    { href: at("#pricing"), label: c.pricing },
-    // Until 28 Dec 2026 the menu only held sections of the landing page,
-    // so nothing at the top of any page said the guides existed.
+    // What a visitor can use for free comes first. Until 28 Dec 2026 the
+    // menu only held sections of the landing page, so nothing at the top of
+    // any page said the guides existed.
     { href: "/guides", label: c.guides },
     { href: "/tools", label: c.tools },
+    { href: at("#features"), label: c.features },
+    { href: at("#how"), label: c.how },
+    { href: pricingPath(locale), label: c.pricing },
     { href: at("#faq"), label: c.faq },
   ];
   const item = (l: (typeof links)[number], className: string) =>
@@ -69,7 +70,7 @@ export function SiteNav({ locale }: { locale: Locale }) {
         </ul>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LanguageSwitcher locale={locale} label={c.language} />
+          <LanguageSwitcher locale={locale} label={c.language} onPricing={onPricing} />
           <a
             href={`${site.appUrl}/login`}
             className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink sm:block"

@@ -9,7 +9,7 @@ hashChat connects to a business's own WhatsApp Business number through
 the WhatsApp Business API, so several people can work the same number
 at once — something the standard WhatsApp Business app does not allow.
 
-Last updated: 28 December 2026.
+Last updated: 30 December 2026.
 
 ## What it does
 
@@ -37,6 +37,8 @@ Last updated: 28 December 2026.
 - **Public API** and an MCP server.
 
 ## Pricing
+
+Full page: https://hashchat.uk/pricing
 
 Prices are monthly, in Pakistani Rupees. To start, you sign up and
 connect your WhatsApp number, then pick a plan and pay (SadaPay or

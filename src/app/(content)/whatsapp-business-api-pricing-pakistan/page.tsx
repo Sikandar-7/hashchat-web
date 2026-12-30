@@ -398,7 +398,7 @@ export default function PricingGuidePage() {
               of it. You pay us for the software — a shared team inbox,
               contacts, pipelines, broadcasts and automations — starting at
               PKR {plans[0].price.toLocaleString("en-PK")} a month —{" "}
-              <Link href="/#pricing" className="text-brand-sky hover:underline">
+              <Link href="/pricing" className="text-brand-sky hover:underline">
                 see the plans
               </Link>
               .

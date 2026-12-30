@@ -1,5 +1,7 @@
+import Link from "next/link";
+
 import { site } from "@/lib/content";
-import { t, type Locale } from "@/lib/i18n";
+import { pricingPath, t, type Locale } from "@/lib/i18n";
 
 export function Cta({ locale }: { locale: Locale }) {
   const c = t(locale).cta;
@@ -30,12 +32,12 @@ export function Cta({ locale }: { locale: Locale }) {
             >
               {c.primary}
             </a>
-            <a
-              href="#pricing"
+            <Link
+              href={pricingPath(locale)}
               className="w-full rounded-xl border border-line bg-surface-2 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-line/40 sm:w-auto"
             >
               {c.secondary}
-            </a>
+            </Link>
           </div>
         </div>
       </div>
